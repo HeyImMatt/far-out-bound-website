@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#02070b">
+    <meta name="theme-color" content="#0d0409">
     <meta name="description"
-        content="Far Out Bound is a solo synthpop indietronica project by Farbo. Debut single &quot;One of These Days&quot; is out now.">
+        content="Solo synthpop indietronica project from Portland, Oregon-based artist Farbo. Debut single &quot;One of These Days&quot; is out now.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Far Out Bound">
     <meta property="og:title" content="Far Out Bound — One of These Days">
@@ -18,22 +18,25 @@
     <meta property="og:image:height" content="1000">
     <meta name="twitter:card" content="summary_large_image">
     <title>Far Out Bound — One of These Days</title>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@200;300;400&amp;display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Syne:wght@700;800&amp;display=swap"
         rel="stylesheet">
     <style>
         :root {
-            --void: #02070b;
-            --deep: #06131a;
-            --cyan: #1fc4d8;
-            --orange: #ff7a1a;
-            --ivory: #f3d8ad;
-            --text: #bdc9cb;
-            --dim: #73878c;
-            --rule: rgba(216, 231, 233, 0.18);
+            --plum: #0d0409;
+            --peach: #ffe8cf;
+            --text: rgba(255, 240, 226, 0.88);
+            --muted: rgba(255, 224, 200, 0.62);
+            --pink: #ff5b84;
+            --crimson: #ff4468;
+            --gold: #f6b25e;
+            --cobalt: #6ea8ff;
+            --cobalt-bright: #90c0ff;
+            --rule: rgba(255, 232, 207, 0.16);
         }
 
         *,
@@ -45,7 +48,7 @@
         html {
             min-width: 320px;
             min-height: 100%;
-            background: var(--void);
+            background: var(--plum);
             color-scheme: dark;
         }
 
@@ -54,13 +57,10 @@
             min-height: 100%;
             margin: 0;
             overflow-x: hidden;
-            background:
-                radial-gradient(ellipse 72% 55% at 76% 12%, rgba(31, 196, 216, 0.07), transparent 65%),
-                radial-gradient(ellipse 48% 42% at 9% 88%, rgba(255, 122, 26, 0.045), transparent 68%),
-                var(--void);
+            background: var(--plum);
             color: var(--text);
-            font-family: 'Josefin Sans', sans-serif;
-            font-weight: 300;
+            font-family: 'Space Grotesk', -apple-system, sans-serif;
+            font-weight: 400;
             -webkit-font-smoothing: antialiased;
             -webkit-text-size-adjust: 100%;
             text-size-adjust: 100%;
@@ -77,501 +77,212 @@
 
         button:focus-visible,
         a:focus-visible {
-            outline: 2px solid var(--cyan);
+            outline: 2px solid var(--cobalt);
             outline-offset: 4px;
         }
 
-        #starfield {
+        /* Living Heart Nebula Atmosphere */
+        .nebula-bg {
             position: fixed;
-            inset: 0;
+            inset: -4%;
             z-index: 0;
+            pointer-events: none;
+        }
+
+        .nebula-bg img {
             width: 100%;
             height: 100%;
+            object-fit: cover;
+            object-position: 50% 45%;
+            filter: saturate(1.22) contrast(1.06) brightness(0.66);
+            transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1), filter 900ms ease;
+        }
+
+        body.is-playing .nebula-bg img {
+            transform: scale(1.045);
+            filter: saturate(1.38) contrast(1.08) brightness(0.75);
+        }
+
+        .nebula-wash {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
             pointer-events: none;
+            background:
+                radial-gradient(ellipse 66% 58% at 68% 36%, rgba(168, 24, 52, 0.06) 0%, rgba(13, 4, 9, 0.72) 78%),
+                linear-gradient(180deg, rgba(13, 4, 9, 0.34) 0%, rgba(13, 4, 9, 0.56) 54%, rgba(13, 4, 9, 0.92) 100%);
         }
 
         .grain {
             position: fixed;
             inset: 0;
-            z-index: 1;
+            z-index: 2;
             pointer-events: none;
-            opacity: 0.025;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.68' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            opacity: 0.038;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
 
+        /* Main Shell */
         .site-shell {
             position: relative;
-            z-index: 2;
-            min-height: 100vh;
-            min-height: 100svh;
-            overflow: hidden;
-            isolation: isolate;
-        }
-
-        .record-stage {
-            position: absolute;
-            z-index: 0;
-            top: clamp(-350px, -24vw, -190px);
-            right: clamp(-140px, -8vw, -75px);
-            width: min(76vw, 920px);
-            aspect-ratio: 1;
-            pointer-events: none;
-        }
-
-        .record-art,
-        .record-signal {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-        }
-
-        .record-art {
-            z-index: 0;
-            overflow: visible;
-            transform-origin: center;
-            animation: record-spin 52s linear infinite;
-            animation-play-state: paused;
-            filter: drop-shadow(0 0 28px rgba(31, 196, 216, 0.055));
-        }
-
-        .record-signal {
-            --signal-scale: 3.65;
-            z-index: -1;
-            opacity: 1;
-            transition: opacity 650ms ease 700ms;
-        }
-
-        .record-signal::before {
-            content: "";
-            position: absolute;
-            inset: 3%;
-            border: 1px solid rgba(31, 196, 216, 0.42);
-            border-radius: 50%;
-            box-shadow: 0 0 14px rgba(31, 196, 216, 0.12);
-            opacity: 0;
-            transform: scale(0.91);
-            animation: signal-pulse 6s cubic-bezier(0.30, 0.16, 0.38, 1) infinite;
-        }
-
-        .record-control {
-            position: absolute;
-            z-index: 2;
-            top: 50%;
-            left: 50%;
-            width: 48px;
-            height: 48px;
-            padding: 0;
-            border: 1px solid rgba(255, 122, 26, 0.78);
-            border-radius: 50%;
-            background: rgba(3, 7, 10, 0.78);
-            color: var(--ivory);
-            cursor: pointer;
-            pointer-events: auto;
-            transform: translate(-50%, -50%);
-            transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
-        }
-
-        .record-control:hover,
-        .record-control:focus-visible {
-            border-color: var(--orange);
-            background: rgba(11, 15, 17, 0.92);
-            box-shadow: 0 0 0 6px rgba(255, 122, 26, 0.10), 0 0 24px rgba(31, 196, 216, 0.16);
-            outline: none;
-        }
-
-        .record-control:disabled {
-            cursor: wait;
-            opacity: 0.45;
-        }
-
-        .record-control-icon {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-top: 6px solid transparent;
-            border-bottom: 6px solid transparent;
-            border-left: 9px solid currentColor;
-            transform: translate(-38%, -50%);
-        }
-
-        body.is-playing .record-control-icon {
-            width: 3px;
-            height: 12px;
-            border: 0;
-            background: currentColor;
-            box-shadow: 6px 0 0 currentColor;
-            transform: translate(-5px, -50%);
-        }
-
-        body.is-playing .record-art {
-            animation-play-state: running;
-        }
-
-        body.is-playing .record-signal {
-            opacity: 0;
-            transition-delay: 0ms;
-        }
-
-        body.is-playing .record-signal::before {
-            animation-play-state: paused;
-        }
-
-        @keyframes record-spin {
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        @keyframes signal-pulse {
-
-            0%,
-            15% {
-                opacity: 0;
-                transform: scale(0.91);
-            }
-
-            20% {
-                opacity: 0.36;
-            }
-
-            80% {
-                opacity: 0.16;
-            }
-
-            96% {
-                opacity: 0.08;
-            }
-
-            100% {
-                opacity: 0;
-                transform: scale(var(--signal-scale));
-            }
-        }
-
-        .content {
-            position: relative;
-            z-index: 1;
-            pointer-events: none;
-            width: min(1160px, calc(100% - 64px));
+            z-index: 3;
+            max-width: 1200px;
             min-height: 100vh;
             min-height: 100svh;
             margin: 0 auto;
-            padding: clamp(52px, calc(100svh - 700px), 270px) 0
-                max(48px, 6svh, env(safe-area-inset-bottom));
-            display: grid;
-            grid-template-columns: minmax(0, 0.92fr) minmax(360px, 1.08fr);
-            grid-template-areas:
-                "title title"
-                "identity player";
-            align-content: end;
-            align-items: start;
-            column-gap: clamp(44px, 6.5vw, 104px);
-            row-gap: clamp(30px, 5vh, 52px);
+            padding: clamp(38px, 5.5vh, 68px) clamp(22px, 4.5vw, 56px)
+                max(44px, 5.5vh, env(safe-area-inset-bottom));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: clamp(32px, 4.8vh, 52px);
         }
 
+        /* Centered Retro-Synth Display Wordmark */
         .brand-title {
-            grid-area: title;
-            position: relative;
-            width: max-content;
-            max-width: 100%;
-            margin: 0;
-            color: var(--ivory);
-            font-size: clamp(3.6rem, 6.8vw, 7rem);
-            font-weight: 200;
-            line-height: 0.82;
-            letter-spacing: 0.14em;
+            margin: 0 auto;
+            width: 100%;
+            text-align: center;
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: clamp(2.45rem, 6.4vw, 5.65rem);
+            line-height: 0.9;
+            letter-spacing: -0.025em;
+            color: var(--peach);
+            text-transform: uppercase;
+            text-shadow:
+                0 12px 44px rgba(13, 2, 8, 0.72),
+                -4px 0 24px rgba(255, 76, 130, 0.28),
+                4px 0 24px rgba(110, 168, 255, 0.24);
         }
 
         .brand-title span {
-            position: relative;
             display: block;
-            width: max-content;
-            white-space: nowrap;
-            text-shadow:
-                0 0 2px rgba(243, 216, 173, 0.52),
-                5px 4px 18px rgba(255, 122, 26, 0.43),
-                -4px -3px 15px rgba(31, 196, 216, 0.37);
-            filter:
-                drop-shadow(4px 3px 7px rgba(255, 122, 26, 0.23)) drop-shadow(-4px -2px 6px rgba(31, 196, 216, 0.19));
         }
 
-        .brand-title span:last-child {
-            margin-left: 0.55em;
-        }
-
-        /* Artist Identity Panel (portrait + bio) */
-        .about-panel {
-            grid-area: identity;
-            max-width: 520px;
-            pointer-events: auto;
-        }
-
-        .identity-block {
-            grid-area: identity;
+        /* Main Stage: Tracks Left + Dynamic Cover-Art Spinning Vinyl Right */
+        .music-stage {
             display: grid;
-            grid-template-columns: 152px minmax(0, 1fr);
-            gap: 20px;
-            align-items: start;
-            pointer-events: auto;
+            grid-template-columns: minmax(0, 1.16fr) minmax(260px, 0.84fr);
+            gap: clamp(28px, 5.5vw, 76px);
+            align-items: center;
         }
 
-        .artist-portrait {
-            position: relative;
-            width: 152px;
-            aspect-ratio: 4 / 5;
-            margin: 3px 0 0;
-            overflow: hidden;
-            border: 1px solid rgba(31, 196, 216, 0.32);
-            border-radius: 5px;
-            background: var(--deep);
-            box-shadow:
-                0 12px 30px rgba(0, 0, 0, 0.54),
-                0 0 22px rgba(31, 196, 216, 0.10),
-                0 0 14px rgba(255, 122, 26, 0.08);
-        }
-
-        .artist-portrait::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at 50% 35%, transparent 56%, rgba(2, 7, 11, 0.40) 100%);
-            pointer-events: none;
-        }
-
-        .artist-portrait img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: 50% 28%;
-        }
-
-        .project-copy {
-            margin: 0;
-            color: var(--text);
-            font-size: clamp(1rem, 1.32vw, 1.15rem);
-            line-height: 1.65;
-        }
-
-        /* Release Spotlight & Player Panel */
-        .player-panel {
-            grid-area: player;
-            width: 100%;
-            max-width: 580px;
-            justify-self: end;
-            border-top: 1px solid var(--rule);
-            pointer-events: auto;
-        }
-
-        .release-header {
+        .track-list {
             display: flex;
-            align-items: center;
-            padding: 15px 0 14px;
-        }
-
-        .release-eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--orange);
-            font-size: 0.78rem;
-            font-weight: 400;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-        }
-
-        .release-eyebrow-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--orange);
-            box-shadow: 0 0 10px rgba(255, 122, 26, 0.75);
-            transform: translateY(-1px);
+            flex-direction: column;
+            gap: 36px;
         }
 
         .track {
             --progress: 0%;
             position: relative;
-            border-bottom: 1px solid var(--rule);
         }
 
-        .track-featured {
-            padding: 0 0 18px;
-        }
-
-        .release-hero {
-            display: grid;
-            grid-template-columns: 144px minmax(0, 1fr);
-            gap: 20px;
-            align-items: center;
-        }
-
-        .release-cover {
-            width: 144px;
-            aspect-ratio: 1;
-            overflow: hidden;
-            border: 1px solid rgba(243, 216, 173, 0.24);
-            border-radius: 4px;
-            background: var(--deep);
-            box-shadow:
-                0 14px 34px rgba(0, 0, 0, 0.62),
-                0 0 24px rgba(31, 196, 216, 0.12);
-        }
-
-        .release-cover img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .release-info {
-            min-width: 0;
+        .track-top {
             display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .release-title {
-            margin: 0;
-            color: #eef5f5;
-            font-size: clamp(1.3rem, 2.1vw, 1.65rem);
-            font-weight: 300;
-            line-height: 1.15;
-            letter-spacing: 0.04em;
-        }
-
-        .release-player-row {
-            display: grid;
-            grid-template-columns: 40px minmax(0, 1fr);
-            gap: 14px;
             align-items: center;
-        }
-
-        .stream-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 2px;
-        }
-
-        .stream-link {
-            min-height: 34px;
-            padding: 7px 11px 6px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            border: 1px solid rgba(31, 196, 216, 0.34);
-            border-radius: 3px;
-            background: rgba(5, 18, 24, 0.72);
-            color: #dceaea;
-            font-size: 0.78rem;
-            font-weight: 400;
-            letter-spacing: 0.04em;
-            line-height: 1;
-            text-decoration: none;
-            white-space: nowrap;
-            transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
-        }
-
-        .stream-link:hover,
-        .stream-link:focus-visible {
-            border-color: var(--orange);
-            background: rgba(255, 122, 26, 0.12);
-            color: var(--ivory);
-            box-shadow: 0 0 18px rgba(255, 122, 26, 0.12);
-            transform: translateY(-1px);
-        }
-
-        .stream-link-icon {
-            width: 14px;
-            height: 14px;
-            flex: 0 0 auto;
-            fill: currentColor;
-            transform: translateY(-1px);
-        }
-
-        .stream-link-icon-wide {
-            width: 17px;
-            height: 11px;
-        }
-
-        .track-secondary {
-            padding: 18px 0;
+            gap: 16px;
         }
 
         .track-button {
-            width: 40px;
-            height: 40px;
+            width: 50px;
+            height: 50px;
             padding: 0;
             display: grid;
             place-items: center;
-            border: 1px solid rgba(235, 242, 242, 0.28);
+            flex-shrink: 0;
+            border: 1.5px solid rgba(255, 232, 207, 0.55);
             border-radius: 50%;
-            background: rgba(2, 7, 11, 0.55);
-            color: #fff;
+            background: rgba(18, 6, 12, 0.54);
+            color: var(--peach);
             cursor: pointer;
-            transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, opacity 180ms ease;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, box-shadow 180ms ease, opacity 180ms ease, transform 180ms ease;
         }
 
         .track-button:hover:not(:disabled) {
-            border-color: var(--orange);
-            color: var(--ivory);
+            border-color: var(--pink);
+            background: rgba(255, 91, 132, 0.18);
+            color: #fff;
+            transform: scale(1.04);
         }
 
         .track-button:disabled {
             cursor: wait;
-            opacity: 0.48;
+            opacity: 0.45;
         }
 
-        .track.is-active .track-button {
-            border-color: var(--orange);
-            background: var(--orange);
-            color: var(--void);
+        .track.is-active .track-button,
+        .track-featured:not(.is-dimmed) .track-button {
+            border-color: var(--pink);
+            background: var(--pink);
+            color: #13040a;
+            box-shadow: 0 0 26px rgba(255, 91, 132, 0.40);
         }
 
         .track-icon {
             width: 0;
             height: 0;
-            margin-left: 2px;
-            border-top: 5px solid transparent;
-            border-bottom: 5px solid transparent;
-            border-left: 8px solid currentColor;
+            margin-left: 3px;
+            border-top: 7px solid transparent;
+            border-bottom: 7px solid transparent;
+            border-left: 11px solid currentColor;
         }
 
         .track.is-playing .track-icon {
-            width: 9px;
-            height: 12px;
+            width: 11px;
+            height: 14px;
             margin-left: 0;
             border: 0;
-            background: linear-gradient(90deg, currentColor 0 3px, transparent 3px 6px, currentColor 6px 9px);
+            background: linear-gradient(90deg, currentColor 0 3.5px, transparent 3.5px 7.5px, currentColor 7.5px 11px);
+        }
+
+        .track-heading-group {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .track-title {
+            margin: 0;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: clamp(1.42rem, 2.7vw, 2.25rem);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            color: #fff3e6;
+        }
+
+        .track-eyebrow {
+            margin: 5px 0 0;
+            font-size: 0.84rem;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            color: var(--gold);
         }
 
         .track-progress {
-            width: 100%;
+            width: calc(100% - 66px);
             height: 24px;
-            margin: 0;
+            margin: 10px 0 8px 66px;
             padding: 0;
             border: 0;
             appearance: none;
             -webkit-appearance: none;
             background:
                 linear-gradient(90deg,
-                    var(--orange) 0,
-                    var(--cyan) var(--progress),
-                    rgba(231, 240, 240, 0.14) var(--progress),
-                    rgba(231, 240, 240, 0.14) 100%) center / 100% 4px no-repeat;
+                    var(--crimson) 0,
+                    var(--gold) calc(var(--progress) * 0.55),
+                    var(--cobalt) var(--progress),
+                    rgba(255, 232, 207, 0.18) var(--progress),
+                    rgba(255, 232, 207, 0.18) 100%) center / 100% 5px no-repeat;
             cursor: pointer;
         }
 
         .track-progress:focus-visible {
-            outline: 1px solid var(--cyan);
-            outline-offset: -6px;
+            outline: 1px solid var(--cobalt);
+            outline-offset: -5px;
         }
 
         .track-progress:disabled {
@@ -580,25 +291,25 @@
         }
 
         .track-progress::-webkit-slider-thumb {
-            width: 10px;
-            height: 10px;
-            border: 2px solid var(--orange);
+            width: 12px;
+            height: 12px;
+            border: 2px solid var(--peach);
             border-radius: 50%;
             appearance: none;
             -webkit-appearance: none;
-            background: var(--ivory);
-            box-shadow: 0 0 10px rgba(31, 196, 216, 0.26);
+            background: var(--pink);
+            box-shadow: 0 0 12px rgba(255, 91, 132, 0.55);
             opacity: 0;
             transition: opacity 150ms ease;
         }
 
         .track-progress::-moz-range-thumb {
-            width: 7px;
-            height: 7px;
-            border: 2px solid var(--orange);
+            width: 9px;
+            height: 9px;
+            border: 2px solid var(--peach);
             border-radius: 50%;
-            background: var(--ivory);
-            box-shadow: 0 0 10px rgba(31, 196, 216, 0.26);
+            background: var(--pink);
+            box-shadow: 0 0 12px rgba(255, 91, 132, 0.55);
             opacity: 0;
             transition: opacity 150ms ease;
         }
@@ -612,12 +323,90 @@
             opacity: 1;
         }
 
+        /* Starlight Cobalt Streaming Buttons (distinct pop from hot-pink play button) */
+        .stream-links {
+            margin-left: 66px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .stream-chip {
+            min-height: 36px;
+            padding: 8px 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1px solid rgba(114, 168, 255, 0.50);
+            border-radius: 999px;
+            background: rgba(68, 124, 255, 0.16);
+            color: #f3f0ff;
+            font-size: 0.84rem;
+            font-weight: 500;
+            line-height: 1;
+            text-decoration: none;
+            white-space: nowrap;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow:
+                0 4px 16px rgba(10, 4, 14, 0.42),
+                inset 0 1px 0 rgba(164, 206, 255, 0.18);
+            transition: border-color 170ms ease, background-color 170ms ease, color 170ms ease, box-shadow 170ms ease, transform 170ms ease;
+        }
+
+        .stream-chip:hover,
+        .stream-chip:focus-visible {
+            border-color: var(--cobalt-bright);
+            background: var(--cobalt);
+            color: #0e040c;
+            box-shadow: 0 0 24px rgba(110, 168, 255, 0.44);
+            transform: translateY(-1px);
+        }
+
+        .stream-chip-icon {
+            width: 15px;
+            height: 15px;
+            flex: 0 0 auto;
+            color: var(--cobalt-bright);
+            fill: currentColor;
+            transition: color 170ms ease;
+        }
+
+        .stream-chip-icon-wide {
+            width: 17px;
+            height: 11px;
+        }
+
+        .stream-chip:hover .stream-chip-icon,
+        .stream-chip:focus-visible .stream-chip-icon {
+            color: #0e040c;
+        }
+
         .player-status {
-            min-height: 1.25em;
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .player-status.is-error {
+            position: static;
+            width: auto;
+            height: auto;
             margin: 10px 0 0;
-            color: var(--dim);
-            font-size: 0.78rem;
+            overflow: visible;
+            clip: auto;
+            white-space: normal;
+            color: var(--muted);
+            font-size: 0.8rem;
             line-height: 1.4;
+            text-align: center;
         }
 
         .soundcloud-widget {
@@ -631,56 +420,272 @@
             pointer-events: none;
         }
 
-        /* Signup Form */
+        /* Spinning Ruby Vinyl with Dynamic Cover-Art Center Label */
+        .vinyl-stage {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .record-control {
+            position: relative;
+            width: min(100%, 380px);
+            aspect-ratio: 1;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            cursor: pointer;
+            transition: transform 260ms ease, filter 260ms ease;
+        }
+
+        .record-control:hover:not(:disabled) {
+            transform: scale(1.02);
+            filter: drop-shadow(0 0 28px rgba(255, 91, 132, 0.22));
+        }
+
+        .record-control:disabled {
+            cursor: wait;
+            opacity: 0.72;
+        }
+
+        .vinyl-signal {
+            position: absolute;
+            inset: 2%;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 118, 158, 0.36);
+            pointer-events: none;
+            opacity: 0;
+            animation: vinyl-pulse 5.5s cubic-bezier(0.3, 0.16, 0.38, 1) infinite;
+            transition: opacity 400ms ease;
+        }
+
+        body.is-playing .vinyl-signal {
+            opacity: 0;
+            animation-play-state: paused;
+        }
+
+        @keyframes vinyl-pulse {
+
+            0%,
+            15% {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            24% {
+                opacity: 0.42;
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(1.36);
+            }
+        }
+
+        .vinyl-rotator {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            animation: record-spin 28s linear infinite;
+            animation-play-state: paused;
+            filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.65));
+        }
+
+        body.is-playing .vinyl-rotator {
+            animation-play-state: running;
+        }
+
+        @keyframes record-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .vinyl-svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .vinyl-label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 45%;
+            height: 45%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid rgba(255, 232, 207, 0.56);
+            box-shadow: 0 0 32px rgba(0, 0, 0, 0.72);
+            pointer-events: none;
+        }
+
+        .vinyl-label img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .vinyl-center-control {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            z-index: 2;
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            background: var(--pink);
+            color: #13040a;
+            border: 2px solid var(--peach);
+            box-shadow:
+                0 0 26px rgba(255, 91, 132, 0.50),
+                0 6px 18px rgba(0, 0, 0, 0.62);
+            pointer-events: none;
+            transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+        }
+
+        .record-control:hover:not(:disabled) .vinyl-center-control {
+            transform: translate(-50%, -50%) scale(1.07);
+            box-shadow:
+                0 0 32px rgba(255, 91, 132, 0.68),
+                0 8px 22px rgba(0, 0, 0, 0.68);
+        }
+
+        .vinyl-center-icon {
+            width: 0;
+            height: 0;
+            margin-left: 3px;
+            border-top: 7px solid transparent;
+            border-bottom: 7px solid transparent;
+            border-left: 11px solid currentColor;
+        }
+
+        body.is-playing .vinyl-center-icon {
+            width: 11px;
+            height: 14px;
+            margin-left: 0;
+            border: 0;
+            background: linear-gradient(90deg, currentColor 0 3.5px, transparent 3.5px 7.5px, currentColor 7.5px 11px);
+        }
+
+        /* Bottom Band: Portrait Next to Bio + Mailing List Signup */
+        .bottom-band {
+            display: grid;
+            grid-template-columns: minmax(0, 1.32fr) minmax(270px, 0.68fr);
+            gap: clamp(26px, 4vw, 52px);
+            align-items: center;
+            padding-top: 28px;
+            border-top: 1px solid var(--rule);
+        }
+
+        .identity-group {
+            display: grid;
+            grid-template-columns: 152px minmax(0, 1fr);
+            gap: 24px;
+            align-items: center;
+        }
+
+        .artist-portrait {
+            width: 152px;
+            aspect-ratio: 4 / 4.85;
+            overflow: hidden;
+            border-radius: 6px;
+            box-shadow:
+                0 18px 40px rgba(0, 0, 0, 0.64),
+                -7px 7px 0 rgba(255, 91, 132, 0.28);
+        }
+
+        .artist-portrait img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 24%;
+        }
+
+        .bio-col {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .project-copy {
+            margin: 0;
+            color: var(--text);
+            font-size: clamp(0.96rem, 1.2vw, 1.08rem);
+            line-height: 1.62;
+            text-wrap: pretty;
+        }
+
+        .bio-social-link {
+            min-height: 34px;
+            padding: 7px 13px;
+            font-size: 0.82rem;
+        }
+
+        .bio-social-icon {
+            width: 15px;
+            height: 15px;
+            flex: 0 0 auto;
+            color: var(--cobalt-bright);
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: color 170ms ease;
+        }
+
+        .stream-chip:hover .bio-social-icon,
+        .stream-chip:focus-visible .bio-social-icon {
+            color: #0e040c;
+        }
+
+        /* Bandtools Signup */
         .signup-panel {
-            grid-area: signup;
-            max-width: 520px;
-            margin-top: 30px;
-            pointer-events: auto;
+            min-width: 0;
         }
 
         .signup-heading {
-            margin: 0 0 14px;
-            color: var(--ivory);
-            font-size: clamp(0.98rem, 1.3vw, 1.15rem);
-            font-weight: 400;
+            margin: 0 0 10px;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--peach);
         }
 
         .signup-form {
             margin: 0;
         }
 
-        .signup-confirmation {
-            margin: 0;
-            color: var(--text);
-            font-size: 1rem;
-            line-height: 1.65;
-        }
-
-        .signup-success-icon {
-            width: 18px;
-            height: 18px;
-            margin-left: 6px;
-            vertical-align: -3px;
-            color: var(--cyan);
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 2;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
         .signup-label {
-            display: block;
-            margin-bottom: 8px;
-            color: var(--text);
-            font-size: 0.84rem;
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
         }
 
         .signup-fields {
             display: flex;
             align-items: stretch;
-            gap: 10px;
+            gap: 8px;
         }
 
         .signup-input-wrap {
@@ -689,56 +694,70 @@
             min-width: 0;
         }
 
-        .signup-input,
-        .signup-submit {
-            min-height: 42px;
-            border-radius: 3px;
-            font: inherit;
-        }
-
         .signup-input {
             width: 100%;
             min-width: 0;
-            padding: 10px 12px 8px;
-            border: 1px solid rgba(216, 231, 233, 0.26);
-            background: rgba(2, 7, 11, 0.62);
-            color: #e8eeee;
-            font-size: 0.92rem;
+            min-height: 44px;
+            padding: 10px 15px;
+            border: 1px solid rgba(255, 232, 207, 0.30);
+            border-radius: 999px;
+            background: rgba(15, 5, 11, 0.68);
+            color: #fff;
+            font: inherit;
+            font-size: 0.9rem;
             outline: none;
             transition: border-color 180ms ease, box-shadow 180ms ease;
         }
 
         .signup-input::placeholder {
-            color: var(--dim);
-            opacity: 0.78;
+            color: var(--muted);
         }
 
         .signup-input:focus {
-            border-color: var(--cyan);
-            box-shadow: 0 0 0 3px rgba(31, 196, 216, 0.11);
+            border-color: var(--pink);
+            box-shadow: 0 0 0 3px rgba(255, 91, 132, 0.18);
         }
 
         .signup-submit {
-            padding: 10px 18px 8px;
-            border: 1px solid rgba(255, 122, 26, 0.78);
-            background: rgba(255, 122, 26, 0.10);
-            color: var(--ivory);
-            font-size: 0.86rem;
-            font-weight: 400;
+            min-height: 44px;
+            padding: 10px 22px;
+            border: 0;
+            border-radius: 999px;
+            background: var(--pink);
+            color: #14050c;
+            font-weight: 700;
+            font-size: 0.88rem;
             cursor: pointer;
-            transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+            white-space: nowrap;
+            box-shadow: 0 0 22px rgba(255, 91, 132, 0.28);
+            transition: background-color 170ms ease, box-shadow 170ms ease, transform 170ms ease;
         }
 
         .signup-submit:hover,
         .signup-submit:focus-visible {
-            border-color: var(--orange);
-            background: var(--orange);
-            color: var(--void);
+            background: var(--peach);
+            box-shadow: 0 0 24px rgba(255, 91, 132, 0.40);
+            transform: translateY(-1px);
         }
 
-        .signup-submit:focus-visible {
-            outline: 2px solid var(--cyan);
-            outline-offset: 3px;
+        .signup-confirmation {
+            margin: 0;
+            color: var(--text);
+            font-size: 0.96rem;
+            line-height: 1.6;
+        }
+
+        .signup-success-icon {
+            width: 18px;
+            height: 18px;
+            margin-left: 6px;
+            vertical-align: -3px;
+            color: var(--pink);
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
 
         .form-trap {
@@ -753,152 +772,122 @@
             border: 0 !important;
         }
 
-        @media (min-width: 820px) {
-            .content {
-                padding-bottom: max(64px, 6.5svh, env(safe-area-inset-bottom));
-            }
-
+        @media (max-width: 900px) {
             .brand-title {
-                display: flex;
-                gap: 0.35em;
-                font-size: clamp(3.5rem, 6.8vw, 7rem);
-                line-height: 1;
+                font-size: clamp(2.5rem, 11vw, 4.6rem);
             }
 
-            .brand-title span:last-child {
+            .music-stage {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .track-list {
+                gap: 30px;
+            }
+
+            .vinyl-stage {
+                order: -1;
+            }
+
+            .record-control {
+                width: min(74vw, 290px);
+            }
+
+            .vinyl-center-control {
+                width: 42px;
+                height: 42px;
+            }
+
+            .track-progress {
+                width: 100%;
                 margin-left: 0;
-            }
-        }
-
-        @media (max-width: 940px) and (min-width: 761px) {
-            .content {
-                column-gap: 32px;
-            }
-
-            .identity-block {
-                grid-template-columns: 128px minmax(0, 1fr);
-                gap: 16px;
-            }
-
-            .artist-portrait {
-                width: 128px;
-            }
-
-            .release-hero {
-                grid-template-columns: 132px minmax(0, 1fr);
-                gap: 16px;
-            }
-
-            .release-cover {
-                width: 132px;
-            }
-        }
-
-        @media (max-width: 760px) {
-            .record-stage {
-                top: -158px;
-                right: -170px;
-                width: 520px;
-            }
-
-            .record-signal {
-                --signal-scale: 3.35;
-            }
-
-            .content {
-                width: min(calc(100% - 42px), 560px);
-                min-height: 100svh;
-                padding: 230px 0 max(96px, env(safe-area-inset-bottom));
-                grid-template-columns: 1fr;
-                grid-template-areas:
-                    "title"
-                    "player"
-                    "identity"
-                    "signup";
-                align-content: end;
-                row-gap: 34px;
-            }
-
-            .brand-title {
-                justify-self: center;
-                font-size: clamp(3.3rem, 16.5vw, 5rem);
-                letter-spacing: 0.11em;
-            }
-
-            .brand-title span {
-                margin-inline: auto;
-            }
-
-            .brand-title span:last-child {
-                margin-left: auto;
-            }
-
-            .about-panel {
-                display: contents;
-            }
-
-            .identity-block {
-                width: 100%;
-                max-width: none;
-                grid-template-columns: 132px minmax(0, 1fr);
-                gap: 16px;
-            }
-
-            .artist-portrait {
-                width: 132px;
-            }
-
-            .project-copy {
-                font-size: 1rem;
-            }
-
-            .player-panel {
-                max-width: none;
-                justify-self: stretch;
-            }
-
-            .release-hero {
-                grid-template-columns: 1fr;
-                justify-items: center;
-                gap: 18px;
-            }
-
-            .release-cover {
-                width: min(100%, 248px);
-            }
-
-            .release-info {
-                width: 100%;
-                gap: 14px;
             }
 
             .stream-links {
-                gap: 8px;
-            }
-
-            .stream-link {
-                flex: 1 1 auto;
-                min-height: 40px;
-                padding: 9px 12px 7px;
-                font-size: 0.84rem;
+                margin-left: 0;
             }
 
             .player-status:empty {
                 display: none;
             }
 
-            .track-button {
-                width: 44px;
-                height: 44px;
+            .bottom-band {
+                grid-template-columns: 1fr;
+                gap: 30px;
             }
 
-            .release-player-row {
-                grid-template-columns: 44px minmax(0, 1fr);
+            /* Keep portrait cleanly next to bio on mobile */
+            .identity-group {
+                grid-template-columns: 112px minmax(0, 1fr);
+                gap: 16px;
+                align-items: start;
             }
 
-            .signup-panel {
-                max-width: none;
-                margin-top: 0;
+            .artist-portrait {
+                width: 112px;
+                margin-top: 3px;
+                box-shadow:
+                    0 14px 32px rgba(0, 0, 0, 0.6),
+                    -5px 5px 0 rgba(255, 91, 132, 0.28);
+            }
+
+            .project-copy {
+                font-size: 0.94rem;
+                line-height: 1.58;
+            }
+        }
+
+        @media (max-width: 607px) {
+            .identity-group {
+                grid-template-areas:
+                    "portrait bio"
+                    "social social";
+                row-gap: 16px;
+            }
+
+            .bio-col {
+                display: contents;
+            }
+
+            .artist-portrait {
+                grid-area: portrait;
+            }
+
+            .project-copy {
+                grid-area: bio;
+            }
+
+            .bio-social-link {
+                grid-area: social;
+                justify-self: start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .site-shell {
+                padding: 28px 18px max(44px, env(safe-area-inset-bottom));
+                gap: 28px;
+            }
+
+            .stream-chip {
+                min-height: 38px;
+                padding: 8px 13px;
+                font-size: 0.82rem;
+            }
+
+            .identity-group {
+                grid-template-columns: 102px minmax(0, 1fr);
+                gap: 14px;
+            }
+
+            .artist-portrait {
+                width: 102px;
+            }
+
+            .project-copy {
+                font-size: 0.9rem;
+                line-height: 1.54;
             }
 
             .signup-fields {
@@ -910,31 +899,14 @@
             }
         }
 
-        @media (max-width: 519px) {
-            .identity-block {
-                display: flow-root;
+        @media (max-width: 360px) {
+            .identity-group {
+                grid-template-columns: 88px minmax(0, 1fr);
+                gap: 12px;
             }
 
             .artist-portrait {
-                float: left;
-                width: 112px;
-                height: 136px;
-                aspect-ratio: auto;
-                margin: 4px 16px 8px 0;
-            }
-        }
-
-        @media (max-width: 390px) {
-            .content {
-                width: calc(100% - 32px);
-            }
-
-            .brand-title {
-                font-size: clamp(2.9rem, 15.5vw, 3.9rem);
-            }
-
-            .track-main {
-                gap: 10px;
+                width: 88px;
             }
         }
 
@@ -948,246 +920,211 @@
                 animation-iteration-count: 1 !important;
                 transition-duration: 0.001ms !important;
             }
-
-            body.is-playing .record-art {
-                filter: drop-shadow(0 0 28px rgba(31, 196, 216, 0.16));
-            }
         }
     </style>
 </head>
 
 <body>
-    <canvas id="starfield" aria-hidden="true"></canvas>
+    <div class="nebula-bg" aria-hidden="true">
+        <img src="images/nebula.jpg" alt="">
+    </div>
+    <div class="nebula-wash" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
 
     <main class="site-shell">
-        <div class="record-stage">
-            <div class="record-signal" aria-hidden="true"></div>
-            <svg class="record-art" viewBox="0 0 700 700" aria-hidden="true">
-                <defs>
-                    <linearGradient id="blue-fade" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0" stop-color="#1fc4d8" stop-opacity="0" />
-                        <stop offset=".28" stop-color="#1fc4d8" stop-opacity=".32" />
-                        <stop offset=".64" stop-color="#1fc4d8" stop-opacity=".60" />
-                        <stop offset="1" stop-color="#1fc4d8" stop-opacity=".03" />
-                    </linearGradient>
-                    <linearGradient id="warm-fade" x1="1" y1="0" x2="0" y2="1">
-                        <stop offset="0" stop-color="#ff7a1a" stop-opacity="0" />
-                        <stop offset=".38" stop-color="#ff7a1a" stop-opacity=".32" />
-                        <stop offset=".72" stop-color="#f3d8ad" stop-opacity=".24" />
-                        <stop offset="1" stop-color="#ff7a1a" stop-opacity="0" />
-                    </linearGradient>
-                    <radialGradient id="record-shade">
-                        <stop offset="0" stop-color="#071116" />
-                        <stop offset=".74" stop-color="#03080b" />
-                        <stop offset="1" stop-color="#010406" />
-                    </radialGradient>
-                </defs>
-                <circle cx="350" cy="350" r="330" fill="url(#record-shade)" opacity=".76" />
-                <g fill="none" stroke-linecap="round">
-                    <circle cx="350" cy="350" r="320" stroke="url(#blue-fade)" stroke-width="1.6"
-                        stroke-dasharray="720 160 80 310" />
-                    <circle cx="350" cy="350" r="308" stroke="#122e35" stroke-opacity=".58" stroke-width=".7"
-                        stroke-dasharray="940 500" />
-                    <circle cx="350" cy="350" r="296" stroke="#1fc4d8" stroke-opacity=".5" stroke-width="1.6"
-                        stroke-dasharray=".1 7.8 0 11" />
-                    <circle cx="350" cy="350" r="284" stroke="url(#warm-fade)" stroke-width="1.1"
-                        stroke-dasharray="410 90 260 480" />
-                    <circle cx="350" cy="350" r="271" stroke="#f3d8ad" stroke-opacity=".35" stroke-width="1.2"
-                        stroke-dasharray=".1 12.5 0 6.5 0 18" />
-                    <circle cx="350" cy="350" r="259" stroke="#0f3037" stroke-opacity=".72" stroke-width=".7"
-                        stroke-dasharray="870 520" />
-                    <circle cx="350" cy="350" r="247" stroke="url(#blue-fade)" stroke-width="1.4"
-                        stroke-dasharray="520 80 180 360" />
-                    <circle cx="350" cy="350" r="235" stroke="#1fc4d8" stroke-opacity=".62" stroke-width="1.4"
-                        stroke-dasharray=".1 6.4 0 14.5" />
-                    <circle cx="350" cy="350" r="222" stroke="#17343a" stroke-opacity=".62" stroke-width=".65"
-                        stroke-dasharray="580 110 250 450" />
-                    <circle cx="350" cy="350" r="210" stroke="#ff7a1a" stroke-opacity=".45" stroke-width="1.35"
-                        stroke-dasharray=".1 15 0 8 0 22" />
-                    <circle cx="350" cy="350" r="198" stroke="url(#warm-fade)" stroke-width="1"
-                        stroke-dasharray="320 70 170 510" />
-                    <circle cx="350" cy="350" r="185" stroke="#1fc4d8" stroke-opacity=".52" stroke-width="1.25"
-                        stroke-dasharray=".1 8.2 0 5.4 0 17" />
-                    <circle cx="350" cy="350" r="173" stroke="#0d2b31" stroke-opacity=".8" stroke-width=".7"
-                        stroke-dasharray="640 310" />
-                    <circle cx="350" cy="350" r="160" stroke="url(#blue-fade)" stroke-width="1.2"
-                        stroke-dasharray="290 55 130 470" />
-                    <circle cx="350" cy="350" r="147" stroke="#f3d8ad" stroke-opacity=".3" stroke-width="1.15"
-                        stroke-dasharray=".1 11.5 0 7.4" />
-                    <circle cx="350" cy="350" r="134" stroke="#ff7a1a" stroke-opacity=".35" stroke-width=".9"
-                        stroke-dasharray="250 95 120 390" />
-                    <circle cx="350" cy="350" r="121" stroke="#12353b" stroke-opacity=".8" stroke-width=".65"
-                        stroke-dasharray="520 240" />
-                    <circle cx="350" cy="350" r="108" stroke="#1fc4d8" stroke-opacity=".6" stroke-width="1.2"
-                        stroke-dasharray=".1 6.8 0 16" />
-                    <circle cx="350" cy="350" r="94" stroke="url(#warm-fade)" stroke-width="1"
-                        stroke-dasharray="170 50 110 260" />
-                </g>
-                <circle cx="350" cy="350" r="72" fill="#03070a" stroke="#ff7a1a" stroke-opacity=".68"
-                    stroke-width="1.4" />
-                <circle cx="350" cy="350" r="57" fill="none" stroke="#1fc4d8" stroke-opacity=".22" />
-                <circle cx="350" cy="350" r="7" fill="#f3d8ad" stroke="#ff7a1a" stroke-width="3" />
-            </svg>
-            <button class="record-control" type="button" aria-label="Play One of These Days" aria-pressed="false"
-                disabled>
-                <span class="record-control-icon" aria-hidden="true"></span>
-            </button>
-        </div>
+        <h1 class="brand-title" id="brand-title" aria-label="Far Out Bound">
+            <span aria-hidden="true">FAR OUT</span>
+            <span aria-hidden="true">BOUND</span>
+        </h1>
 
-        <div class="content">
-            <h1 class="brand-title" id="brand-title" aria-label="Far Out Bound">
-                <span data-text="FAR OUT" aria-hidden="true">FAR OUT</span>
-                <span data-text="BOUND" aria-hidden="true">BOUND</span>
-            </h1>
-
-            <section class="player-panel" aria-labelledby="listen-heading">
-                <div class="release-header">
-                    <div class="release-eyebrow">
-                        <span class="release-eyebrow-dot" aria-hidden="true"></span>
-                        <span>Debut Single Out Now</span>
+        <section class="music-stage" aria-labelledby="listen-heading">
+            <div class="track-list">
+                <article class="track track-featured" data-track-id="days"
+                    data-cover="images/one-of-these-days.jpg">
+                    <div class="track-top">
+                        <button class="track-button" type="button" aria-label="Play One of These Days"
+                            aria-pressed="false" disabled>
+                            <span class="track-icon" aria-hidden="true"></span>
+                        </button>
+                        <div class="track-heading-group">
+                            <h2 class="track-title" id="listen-heading">One of These Days</h2>
+                            <p class="track-eyebrow">Debut Single Out Now</p>
+                        </div>
                     </div>
-                </div>
 
-                <article class="track track-featured" data-track-id="days">
-                    <div class="release-hero">
-                        <div class="release-cover">
-                            <img src="images/one-of-these-days.jpg" alt="One of These Days single cover art"
-                                width="1000" height="1000">
-                        </div>
+                    <input class="track-progress" type="range" min="0" max="1000" value="0"
+                        aria-label="Seek One of These Days" aria-valuetext="0%" disabled>
 
-                        <div class="release-info">
-                            <h2 class="release-title track-title" id="listen-heading">One of These Days</h2>
-
-                            <div class="release-player-row">
-                                <button class="track-button" type="button" aria-label="Play One of These Days"
-                                    aria-pressed="false" disabled>
-                                    <span class="track-icon" aria-hidden="true"></span>
-                                </button>
-                                <input class="track-progress" type="range" min="0" max="1000" value="0"
-                                    aria-label="Seek One of These Days" aria-valuetext="0%" disabled>
-                            </div>
-
-                            <div class="stream-links" role="group" aria-label="Stream One of These Days">
-                                <a class="stream-link" data-platform="spotify"
-                                    href="https://open.spotify.com/artist/7BdfKFTDWuK8b9mlW06bv3" target="_blank"
-                                    rel="noopener noreferrer" aria-label="Listen to One of These Days on Spotify">
-                                    <svg class="stream-link-icon" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path
-                                            d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.6 14.4a.75.75 0 0 1-1 .25c-2.8-1.7-6.35-2.1-10.5-1.15a.75.75 0 1 1-.33-1.46c4.55-1.04 8.47-.6 11.58 1.3.35.22.46.68.25 1.06Zm1.22-2.73a.94.94 0 0 1-1.29.31c-3.2-1.97-8.08-2.54-11.86-1.39a.94.94 0 0 1-.55-1.8c4.32-1.31 9.7-.68 13.38 1.59.44.27.58.85.32 1.29Zm.11-2.84C14.1 8.55 7.77 8.34 4.1 9.45a1.12 1.12 0 1 1-.65-2.15c4.21-1.28 11.21-1.03 15.63 1.59a1.12 1.12 0 0 1-1.15 1.94Z" />
-                                    </svg>
-                                    <span>Spotify</span>
-                                </a>
-                                <a class="stream-link" data-platform="apple-music"
-                                    href="https://music.apple.com/us/album/one-of-these-days/6843104927?i=6843104928"
-                                    target="_blank" rel="noopener noreferrer"
-                                    aria-label="Listen to One of These Days on Apple Music">
-                                    <svg class="stream-link-icon" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path
-                                            d="M18.6 3.2 9.4 5.1c-.5.1-.9.56-.9 1.08v9.96a3.4 3.4 0 0 0-1.5-.34c-1.88 0-3.4 1.3-3.4 2.9s1.52 2.9 3.4 2.9 3.4-1.3 3.4-2.9V9.65l7.4-1.54v6.03a3.4 3.4 0 0 0-1.5-.34c-1.88 0-3.4 1.3-3.4 2.9s1.52 2.9 3.4 2.9 3.4-1.3 3.4-2.9V4.28c0-.66-.61-1.2-1.3-1.08Z" />
-                                    </svg>
-                                    <span>Apple Music</span>
-                                </a>
-                                <a class="stream-link" data-platform="youtube-music"
-                                    href="https://music.youtube.com/playlist?list=OLAK5uy_nJNlXZNVH_HWdBT1fCx7wVcsvzZSCrZiI&amp;si=FUyDtcEnWQHf454E&amp;drli=1"
-                                    target="_blank" rel="noopener noreferrer"
-                                    aria-label="Listen to One of These Days on YouTube Music">
-                                    <svg class="stream-link-icon" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path
-                                            d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 16.2a6.2 6.2 0 1 1 0-12.4 6.2 6.2 0 0 1 0 12.4ZM10 9v6l5.2-3L10 9Z" />
-                                    </svg>
-                                    <span>YouTube Music</span>
-                                </a>
-                            </div>
-                        </div>
+                    <div class="stream-links" role="group" aria-label="Stream One of These Days">
+                        <a class="stream-chip" data-platform="spotify"
+                            href="https://open.spotify.com/artist/7BdfKFTDWuK8b9mlW06bv3" target="_blank"
+                            rel="noopener noreferrer" aria-label="Listen to One of These Days on Spotify">
+                            <svg class="stream-chip-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.6 14.4a.75.75 0 0 1-1 .25c-2.8-1.7-6.35-2.1-10.5-1.15a.75.75 0 1 1-.33-1.46c4.55-1.04 8.47-.6 11.58 1.3.35.22.46.68.25 1.06Zm1.22-2.73a.94.94 0 0 1-1.29.31c-3.2-1.97-8.08-2.54-11.86-1.39a.94.94 0 0 1-.55-1.8c4.32-1.31 9.7-.68 13.38 1.59.44.27.58.85.32 1.29Zm.11-2.84C14.1 8.55 7.77 8.34 4.1 9.45a1.12 1.12 0 1 1-.65-2.15c4.21-1.28 11.21-1.03 15.63 1.59a1.12 1.12 0 0 1-1.15 1.94Z" />
+                            </svg>
+                            <span>Spotify</span>
+                        </a>
+                        <a class="stream-chip" data-platform="apple-music"
+                            href="https://music.apple.com/us/album/one-of-these-days/6843104927?i=6843104928"
+                            target="_blank" rel="noopener noreferrer"
+                            aria-label="Listen to One of These Days on Apple Music">
+                            <svg class="stream-chip-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M18.6 3.2 9.4 5.1c-.5.1-.9.56-.9 1.08v9.96a3.4 3.4 0 0 0-1.5-.34c-1.88 0-3.4 1.3-3.4 2.9s1.52 2.9 3.4 2.9 3.4-1.3 3.4-2.9V9.65l7.4-1.54v6.03a3.4 3.4 0 0 0-1.5-.34c-1.88 0-3.4 1.3-3.4 2.9s1.52 2.9 3.4 2.9 3.4-1.3 3.4-2.9V4.28c0-.66-.61-1.2-1.3-1.08Z" />
+                            </svg>
+                            <span>Apple Music</span>
+                        </a>
+                        <a class="stream-chip" data-platform="youtube-music"
+                            href="https://music.youtube.com/playlist?list=OLAK5uy_nJNlXZNVH_HWdBT1fCx7wVcsvzZSCrZiI&amp;si=FUyDtcEnWQHf454E&amp;drli=1"
+                            target="_blank" rel="noopener noreferrer"
+                            aria-label="Listen to One of These Days on YouTube Music">
+                            <svg class="stream-chip-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 16.2a6.2 6.2 0 1 1 0-12.4 6.2 6.2 0 0 1 0 12.4ZM10 9v6l5.2-3L10 9Z" />
+                            </svg>
+                            <span>YouTube Music</span>
+                        </a>
                     </div>
 
                     <iframe class="soundcloud-widget" id="widget-days" title="Audio player for One of These Days"
                         tabindex="-1" aria-hidden="true" allow="autoplay"
-                        src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/far-out-bound/one-of-these-days&amp;color=%23ff7a1a&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=false&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"></iframe>
+                        src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/far-out-bound/one-of-these-days&amp;color=%23ff5b84&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=false&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"></iframe>
                 </article>
 
-                <article class="track track-secondary" data-track-id="launch">
-                    <div class="release-hero">
-                        <div class="release-cover">
-                            <img src="images/launch.jpg" alt="Launch cover art" width="923" height="922">
+                <article class="track" data-track-id="launch" data-cover="images/launch.jpg">
+                    <div class="track-top">
+                        <button class="track-button" type="button" aria-label="Play Launch" aria-pressed="false"
+                            disabled>
+                            <span class="track-icon" aria-hidden="true"></span>
+                        </button>
+                        <div class="track-heading-group">
+                            <h2 class="track-title">Launch</h2>
                         </div>
+                    </div>
 
-                        <div class="release-info">
-                            <h2 class="release-title track-title">Launch</h2>
+                    <input class="track-progress" type="range" min="0" max="1000" value="0" aria-label="Seek Launch"
+                        aria-valuetext="0%" disabled>
 
-                            <div class="release-player-row">
-                                <button class="track-button" type="button" aria-label="Play Launch"
-                                    aria-pressed="false" disabled>
-                                    <span class="track-icon" aria-hidden="true"></span>
-                                </button>
-                                <input class="track-progress" type="range" min="0" max="1000" value="0"
-                                    aria-label="Seek Launch" aria-valuetext="0%" disabled>
-                            </div>
-
-                            <div class="stream-links" role="group" aria-label="Stream Launch">
-                                <a class="stream-link" data-platform="soundcloud"
-                                    href="https://soundcloud.com/far-out-bound/launch" target="_blank"
-                                    rel="noopener noreferrer" aria-label="Listen to Launch on SoundCloud">
-                                    <svg class="stream-link-icon stream-link-icon-wide" viewBox="0 0 24 16"
-                                        aria-hidden="true">
-                                        <path
-                                            d="M1 10h1v4H1zm2-3h1v7H3zm2-2h1v9H5zm2-1h1v10H7zm2 2h1v8H9zm2-1.2A5.3 5.3 0 0 1 21.4 7 3.5 3.5 0 0 1 21 14H11Z" />
-                                    </svg>
-                                    <span>SoundCloud</span>
-                                </a>
-                            </div>
-                        </div>
+                    <div class="stream-links" role="group" aria-label="Stream Launch">
+                        <a class="stream-chip" data-platform="soundcloud"
+                            href="https://soundcloud.com/far-out-bound/launch" target="_blank"
+                            rel="noopener noreferrer" aria-label="Listen to Launch on SoundCloud">
+                            <svg class="stream-chip-icon stream-chip-icon-wide" viewBox="0 0 24 16"
+                                aria-hidden="true">
+                                <path
+                                    d="M1 10h1v4H1zm2-3h1v7H3zm2-2h1v9H5zm2-1h1v10H7zm2 2h1v8H9zm2-1.2A5.3 5.3 0 0 1 21.4 7 3.5 3.5 0 0 1 21 14H11Z" />
+                            </svg>
+                            <span>SoundCloud</span>
+                        </a>
                     </div>
 
                     <iframe class="soundcloud-widget" id="widget-launch" title="Audio player for Launch"
                         tabindex="-1" aria-hidden="true" allow="autoplay"
-                        src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/far-out-bound/launch&amp;color=%23ff7a1a&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=false&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"></iframe>
+                        src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/far-out-bound/launch&amp;color=%23ff5b84&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=false&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"></iframe>
                 </article>
+            </div>
 
-                <p class="player-status" role="status" aria-live="polite">Loading players…</p>
-            </section>
+            <div class="vinyl-stage">
+                <button class="record-control" type="button" aria-label="Play One of These Days" aria-pressed="false"
+                    disabled>
+                    <span class="vinyl-signal" aria-hidden="true"></span>
+                    <span class="vinyl-rotator" style="display:block;">
+                        <svg class="vinyl-svg" viewBox="0 0 400 400" aria-hidden="true">
+                            <defs>
+                                <radialGradient id="vinyl-disc-grad" cx="35%" cy="30%" r="72%">
+                                    <stop offset="0%" stop-color="#3a1426" stop-opacity="0.92" />
+                                    <stop offset="52%" stop-color="#17060f" stop-opacity="0.95" />
+                                    <stop offset="100%" stop-color="#090206" stop-opacity="0.98" />
+                                </radialGradient>
+                                <linearGradient id="vinyl-rim-grad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#ff6b98" stop-opacity="0.68" />
+                                    <stop offset="48%" stop-color="#f6b25e" stop-opacity="0.22" />
+                                    <stop offset="100%" stop-color="#6ea8ff" stop-opacity="0.68" />
+                                </linearGradient>
+                            </defs>
+                            <circle cx="200" cy="200" r="196" fill="url(#vinyl-disc-grad)" stroke="url(#vinyl-rim-grad)"
+                                stroke-width="1.8" />
+                            <g fill="none" stroke-linecap="round">
+                                <circle cx="200" cy="200" r="184" stroke="#ff6b98" stroke-opacity="0.34"
+                                    stroke-width="1.2" stroke-dasharray="240 80 120 140" />
+                                <circle cx="200" cy="200" r="171" stroke="#ffe8cf" stroke-opacity="0.14"
+                                    stroke-width="0.8" />
+                                <circle cx="200" cy="200" r="158" stroke="#6ea8ff" stroke-opacity="0.38"
+                                    stroke-width="1.2" stroke-dasharray="180 65 210 100" />
+                                <circle cx="200" cy="200" r="145" stroke="#f6b25e" stroke-opacity="0.30"
+                                    stroke-width="1" stroke-dasharray="90 45 280 90" />
+                                <circle cx="200" cy="200" r="132" stroke="#ffe8cf" stroke-opacity="0.14"
+                                    stroke-width="0.8" />
+                                <circle cx="200" cy="200" r="118" stroke="#ff6b98" stroke-opacity="0.36"
+                                    stroke-width="1.1" stroke-dasharray="160 60 110 80" />
+                                <circle cx="200" cy="200" r="105" stroke="#6ea8ff" stroke-opacity="0.32"
+                                    stroke-width="0.9" stroke-dasharray="220 90" />
+                            </g>
+                        </svg>
+                        <span class="vinyl-label">
+                            <img id="vinyl-cover-img" src="images/one-of-these-days.jpg"
+                                alt="Active track cover art" width="1000" height="1000">
+                        </span>
+                    </span>
+                    <span class="vinyl-center-control" aria-hidden="true">
+                        <span class="vinyl-center-icon"></span>
+                    </span>
+                </button>
+                <p class="player-status" role="status" aria-live="polite"></p>
+            </div>
+        </section>
 
-            <div class="about-panel">
-                <div class="identity-block">
-                    <div class="artist-portrait">
-                        <img src="images/farbo-profile.jpg" alt="Portrait of Farbo" width="675" height="900">
-                    </div>
+        <section class="bottom-band" aria-label="About Far Out Bound and mailing list">
+            <div class="identity-group">
+                <div class="artist-portrait">
+                    <img src="images/farbo-profile.jpg" alt="Portrait of Farbo" width="675" height="900">
+                </div>
+                <div class="bio-col">
                     <p class="project-copy">Solo synthpop indietronica project from Portland, Oregon-based artist Farbo.
                         Built with warm synths, lively grooves, and stacks of self-harmonized vocals. Drifting between
-                        themes of disillusionment, exploration, and reinvention.
+                        themes of disillusionment, exploration, and&nbsp;reinvention.
                     </p>
-                </div>
-
-                <section class="signup-panel" aria-labelledby="signup-heading">
-                    <h2 class="signup-heading" id="signup-heading">Sign up for new music updates</h2>
-                    <form class="signup-form" action="https://bandtools.app/u/faroutbound/subscribers"
-                        accept-charset="UTF-8" method="post" target="signup-response">
-                        <input type="hidden" name="source" value="embedded">
-                        <label class="signup-label" for="email_address">Email address</label>
-                        <div class="signup-fields">
-                            <div class="signup-input-wrap">
-                                <input class="signup-input" type="email" id="email_address" name="subscriber[email_address]"
-                                    autocomplete="email" inputmode="email" placeholder="you@example.com" required>
-                            </div>
-                            <button class="signup-submit" type="submit">Subscribe</button>
-                        </div>
-                        <div class="form-trap" aria-hidden="true">
-                            <label for="website">Website</label>
-                            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
-                        </div>
-                    </form>
-                    <iframe name="signup-response" title="Signup submission response" hidden
-                        aria-hidden="true" tabindex="-1"></iframe>
-                    <p class="signup-confirmation" role="status" tabindex="-1" hidden>
-                        Thanks! Please check your email to confirm.
-                        <svg class="signup-success-icon" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="m5 12 4 4L19 6" />
+                    <a class="stream-chip bio-social-link" href="https://www.instagram.com/faroutbound" target="_blank"
+                        rel="noopener noreferrer" aria-label="Follow Far Out Bound on Instagram">
+                        <svg class="bio-social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="5" />
+                            <circle cx="12" cy="12" r="4" />
+                            <circle cx="17.5" cy="6.5" r="0.85" fill="currentColor" stroke="none" />
                         </svg>
-                    </p>
-                </section>
+                        <span>@faroutbound</span>
+                    </a>
+                </div>
             </div>
-        </div>
+
+            <section class="signup-panel" aria-labelledby="signup-heading">
+                <h2 class="signup-heading" id="signup-heading">New music updates</h2>
+                <form class="signup-form" action="https://bandtools.app/u/faroutbound/subscribers"
+                    accept-charset="UTF-8" method="post" target="signup-response">
+                    <input type="hidden" name="source" value="embedded">
+                    <label class="signup-label" for="email_address">Email address</label>
+                    <div class="signup-fields">
+                        <div class="signup-input-wrap">
+                            <input class="signup-input" type="email" id="email_address" name="subscriber[email_address]"
+                                autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+                        </div>
+                        <button class="signup-submit" type="submit">Subscribe</button>
+                    </div>
+                    <div class="form-trap" aria-hidden="true">
+                        <label for="website">Website</label>
+                        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+                </form>
+                <iframe name="signup-response" title="Signup submission response" hidden aria-hidden="true"
+                    tabindex="-1"></iframe>
+                <p class="signup-confirmation" role="status" tabindex="-1" hidden>
+                    Thanks! Please check your email to confirm.
+                    <svg class="signup-success-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m5 12 4 4L19 6" />
+                    </svg>
+                </p>
+            </section>
+        </section>
     </main>
 
     <script>
@@ -1210,6 +1147,7 @@
         const rows = new Map(trackIds.map(id => [id, document.querySelector(`[data-track-id="${id}"]`)]));
         const status = document.querySelector('.player-status');
         const recordButton = document.querySelector('.record-control');
+        const vinylCoverImg = document.getElementById('vinyl-cover-img');
 
         function getTrackTitle(id) {
             return rows.get(id).querySelector('.track-title').textContent.trim();
@@ -1228,9 +1166,19 @@
                     const title = getTrackTitle(id);
                     row.classList.toggle('is-active', isActive);
                     row.classList.toggle('is-playing', isPlaying);
+                    row.classList.toggle('is-dimmed', Boolean(activeId) && !isActive);
                     button.setAttribute('aria-pressed', String(isPlaying));
                     button.setAttribute('aria-label', `${isPlaying ? 'Pause' : 'Play'} ${title}`);
                 }
+
+                const coverId = activeId || 'days';
+                const coverRow = rows.get(coverId);
+                const nextCover = coverRow?.dataset.cover;
+                if (vinylCoverImg && nextCover && vinylCoverImg.getAttribute('src') !== nextCover) {
+                    vinylCoverImg.setAttribute('src', nextCover);
+                    vinylCoverImg.setAttribute('alt', `${getTrackTitle(coverId)} cover art`);
+                }
+
                 if (activeId) {
                     status.textContent = `${playing ? 'Playing' : 'Paused'}: ${getTrackTitle(activeId)}`;
                 }
@@ -1249,6 +1197,7 @@
                 const title = getTrackTitle(id);
                 row.querySelector('.track-button').disabled = true;
                 row.querySelector('.track-progress').disabled = true;
+                status.classList.add('is-error');
                 status.textContent = `${title} preview could not load here. Try streaming it via the links above.`;
             },
         });
@@ -1263,6 +1212,7 @@
 
             if (!window.SC?.Widget) {
                 button.disabled = true;
+                status.classList.add('is-error');
                 status.textContent = 'In-page previews unavailable. Stream via the links above instead.';
                 continue;
             }
@@ -1283,73 +1233,6 @@
             widget.bind(window.SC.Widget.Events.PLAY_PROGRESS, event => controller.handleProgress(id, event.relativePosition));
             widget.bind(window.SC.Widget.Events.ERROR, () => controller.handleError(id));
         }
-
-        const canvas = document.getElementById('starfield');
-        const context = canvas.getContext('2d');
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        const colors = [[255, 255, 255], [205, 231, 244], [243, 216, 173], [171, 225, 232]];
-        let width = 0;
-        let height = 0;
-        let stars = [];
-        let animationFrame = null;
-
-        function makeStar() {
-            return {
-                x: Math.random() * width,
-                y: Math.random() * height,
-                radius: Math.random() * 1.15 + 0.15,
-                base: Math.random() * 0.42 + 0.08,
-                phase: Math.random() * Math.PI * 2,
-                speed: Math.random() * 0.00075 + 0.0002,
-                dx: (Math.random() - 0.5) * 0.012,
-                dy: (Math.random() - 0.5) * 0.006,
-                color: colors[Math.floor(Math.random() * colors.length)],
-            };
-        }
-
-        function resizeStars() {
-            const pixelRatio = window.devicePixelRatio || 1;
-            width = window.innerWidth;
-            height = window.innerHeight;
-            canvas.width = Math.round(width * pixelRatio);
-            canvas.height = Math.round(height * pixelRatio);
-            canvas.style.width = `${width}px`;
-            canvas.style.height = `${height}px`;
-            context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-            stars = Array.from({ length: Math.floor(width * height / 5600) }, makeStar);
-        }
-
-        function drawStars(time = 0) {
-            context.clearRect(0, 0, width, height);
-            for (const star of stars) {
-                if (!reduceMotion.matches) {
-                    star.x = (star.x + star.dx + width) % width;
-                    star.y = (star.y + star.dy + height) % height;
-                }
-                const opacity = reduceMotion.matches
-                    ? star.base
-                    : Math.max(0.04, star.base + Math.sin(time * star.speed + star.phase) * 0.15);
-                context.beginPath();
-                context.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-                context.fillStyle = `rgba(${star.color[0]},${star.color[1]},${star.color[2]},${opacity})`;
-                context.fill();
-            }
-            animationFrame = reduceMotion.matches ? null : window.requestAnimationFrame(drawStars);
-        }
-
-        function startStars() {
-            if (animationFrame !== null) window.cancelAnimationFrame(animationFrame);
-            animationFrame = null;
-            drawStars();
-        }
-
-        window.addEventListener('resize', () => {
-            resizeStars();
-            if (reduceMotion.matches) startStars();
-        }, { passive: true });
-        reduceMotion.addEventListener?.('change', startStars);
-        resizeStars();
-        startStars();
     </script>
 </body>
 
