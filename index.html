@@ -5,8 +5,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#02070b">
-    <meta name="description" content="Far Out Bound is an independent electronic music project by Matt McFarland.">
-    <title>Far Out Bound</title>
+    <meta name="description"
+        content="Far Out Bound is a solo synthpop indietronica project by Farbo. Debut single &quot;One of These Days&quot; is out now.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Far Out Bound">
+    <meta property="og:title" content="Far Out Bound — One of These Days">
+    <meta property="og:description"
+        content="Debut single &quot;One of These Days&quot; is out now on Spotify, Apple Music, and YouTube Music.">
+    <meta property="og:url" content="https://faroutbound.com/">
+    <meta property="og:image" content="https://faroutbound.com/images/one-of-these-days.jpg">
+    <meta property="og:image:width" content="1000">
+    <meta property="og:image:height" content="1000">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Far Out Bound — One of These Days</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -249,23 +260,17 @@
             min-height: 100vh;
             min-height: 100svh;
             margin: 0 auto;
-            padding: clamp(70px, calc(100svh - 670px), 390px) 0
-                max(40px, 5svh, env(safe-area-inset-bottom));
+            padding: clamp(52px, calc(100svh - 700px), 270px) 0
+                max(48px, 6svh, env(safe-area-inset-bottom));
             display: grid;
-            grid-template-columns: minmax(0, 0.9fr) minmax(360px, 1.1fr);
+            grid-template-columns: minmax(0, 0.92fr) minmax(360px, 1.08fr);
             grid-template-areas:
                 "title title"
                 "identity player";
             align-content: end;
             align-items: start;
-            column-gap: clamp(46px, 7vw, 110px);
-            row-gap: clamp(30px, 5vh, 54px);
-        }
-
-        .about-panel {
-            grid-area: identity;
-            max-width: 520px;
-            pointer-events: auto;
+            column-gap: clamp(44px, 6.5vw, 104px);
+            row-gap: clamp(30px, 5vh, 52px);
         }
 
         .brand-title {
@@ -275,9 +280,9 @@
             max-width: 100%;
             margin: 0;
             color: var(--ivory);
-            font-size: clamp(3.8rem, 7vw, 7.2rem);
+            font-size: clamp(3.6rem, 6.8vw, 7rem);
             font-weight: 200;
-            line-height: 0.78;
+            line-height: 0.82;
             letter-spacing: 0.14em;
         }
 
@@ -298,43 +303,206 @@
             margin-left: 0.55em;
         }
 
+        /* Artist Identity Panel (portrait + bio) */
+        .about-panel {
+            grid-area: identity;
+            max-width: 520px;
+            pointer-events: auto;
+        }
+
+        .identity-block {
+            grid-area: identity;
+            display: grid;
+            grid-template-columns: 152px minmax(0, 1fr);
+            gap: 20px;
+            align-items: start;
+            pointer-events: auto;
+        }
+
+        .artist-portrait {
+            position: relative;
+            width: 152px;
+            aspect-ratio: 4 / 5;
+            margin: 3px 0 0;
+            overflow: hidden;
+            border: 1px solid rgba(31, 196, 216, 0.32);
+            border-radius: 5px;
+            background: var(--deep);
+            box-shadow:
+                0 12px 30px rgba(0, 0, 0, 0.54),
+                0 0 22px rgba(31, 196, 216, 0.10),
+                0 0 14px rgba(255, 122, 26, 0.08);
+        }
+
+        .artist-portrait::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 35%, transparent 56%, rgba(2, 7, 11, 0.40) 100%);
+            pointer-events: none;
+        }
+
+        .artist-portrait img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 28%;
+        }
+
         .project-copy {
-            max-width: 43ch;
             margin: 0;
             color: var(--text);
-            font-size: clamp(1rem, 1.35vw, 1.18rem);
+            font-size: clamp(1rem, 1.32vw, 1.15rem);
             line-height: 1.65;
         }
 
+        /* Release Spotlight & Player Panel */
         .player-panel {
             grid-area: player;
             width: 100%;
-            max-width: 560px;
+            max-width: 580px;
             justify-self: end;
             border-top: 1px solid var(--rule);
             pointer-events: auto;
         }
 
-        .player-heading {
-            margin: 0;
-            padding: 14px 0 4px;
-            color: var(--ivory);
-            font-size: 1rem;
+        .release-header {
+            display: flex;
+            align-items: center;
+            padding: 15px 0 14px;
+        }
+
+        .release-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--orange);
+            font-size: 0.78rem;
             font-weight: 400;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .release-eyebrow-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--orange);
+            box-shadow: 0 0 10px rgba(255, 122, 26, 0.75);
+            transform: translateY(-1px);
         }
 
         .track {
             --progress: 0%;
             position: relative;
-            padding: 16px 0 13px;
             border-bottom: 1px solid var(--rule);
         }
 
-        .track-main {
+        .track-featured {
+            padding: 0 0 18px;
+        }
+
+        .release-hero {
             display: grid;
-            grid-template-columns: 42px minmax(0, 1fr) auto;
+            grid-template-columns: 144px minmax(0, 1fr);
+            gap: 20px;
+            align-items: center;
+        }
+
+        .release-cover {
+            width: 144px;
+            aspect-ratio: 1;
+            overflow: hidden;
+            border: 1px solid rgba(243, 216, 173, 0.24);
+            border-radius: 4px;
+            background: var(--deep);
+            box-shadow:
+                0 14px 34px rgba(0, 0, 0, 0.62),
+                0 0 24px rgba(31, 196, 216, 0.12);
+        }
+
+        .release-cover img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .release-info {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .release-title {
+            margin: 0;
+            color: #eef5f5;
+            font-size: clamp(1.3rem, 2.1vw, 1.65rem);
+            font-weight: 300;
+            line-height: 1.15;
+            letter-spacing: 0.04em;
+        }
+
+        .release-player-row {
+            display: grid;
+            grid-template-columns: 40px minmax(0, 1fr);
             gap: 14px;
             align-items: center;
+        }
+
+        .stream-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 2px;
+        }
+
+        .stream-link {
+            min-height: 34px;
+            padding: 7px 11px 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border: 1px solid rgba(31, 196, 216, 0.34);
+            border-radius: 3px;
+            background: rgba(5, 18, 24, 0.72);
+            color: #dceaea;
+            font-size: 0.78rem;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            line-height: 1;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+        }
+
+        .stream-link:hover,
+        .stream-link:focus-visible {
+            border-color: var(--orange);
+            background: rgba(255, 122, 26, 0.12);
+            color: var(--ivory);
+            box-shadow: 0 0 18px rgba(255, 122, 26, 0.12);
+            transform: translateY(-1px);
+        }
+
+        .stream-link-icon {
+            width: 14px;
+            height: 14px;
+            flex: 0 0 auto;
+            fill: currentColor;
+            transform: translateY(-1px);
+        }
+
+        .stream-link-icon-wide {
+            width: 17px;
+            height: 11px;
+        }
+
+        .track-secondary {
+            padding: 18px 0;
         }
 
         .track-button {
@@ -348,7 +516,12 @@
             background: rgba(2, 7, 11, 0.55);
             color: #fff;
             cursor: pointer;
-            transition: border-color 180ms ease, background-color 180ms ease, opacity 180ms ease;
+            transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, opacity 180ms ease;
+        }
+
+        .track-button:hover:not(:disabled) {
+            border-color: var(--orange);
+            color: var(--ivory);
         }
 
         .track-button:disabled {
@@ -359,6 +532,7 @@
         .track.is-active .track-button {
             border-color: var(--orange);
             background: var(--orange);
+            color: var(--void);
         }
 
         .track-icon {
@@ -378,61 +552,10 @@
             background: linear-gradient(90deg, currentColor 0 3px, transparent 3px 6px, currentColor 6px 9px);
         }
 
-        .track-title {
-            overflow: hidden;
-            color: #e8eeee;
-            font-size: clamp(1rem, 1.4vw, 1.16rem);
-            font-weight: 400;
-            text-decoration: none;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .track-title:hover {
-            color: var(--ivory);
-        }
-
-        .track-source {
-            min-height: 32px;
-            padding: 6px 9px;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            border: 1px solid rgba(31, 196, 216, 0.38);
-            border-radius: 3px;
-            background: rgba(5, 18, 24, 0.72);
-            color: var(--cyan);
-            font-size: 0.78rem;
-            font-weight: 400;
-            line-height: 1;
-            text-decoration: none;
-            white-space: nowrap;
-            transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
-        }
-
-        .track-source:hover,
-        .track-source:focus-visible {
-            border-color: var(--orange);
-            background: rgba(255, 122, 26, 0.08);
-            color: var(--ivory);
-        }
-
-        .soundcloud-icon {
-            width: 17px;
-            height: 12px;
-            flex: 0 0 auto;
-            fill: currentColor;
-            transform: translateY(0.5px);
-        }
-
-        .track-source span {
-            transform: translateY(2px);
-        }
-
         .track-progress {
-            width: calc(100% - 56px);
+            width: 100%;
             height: 24px;
-            margin: 0 0 -11px 56px;
+            margin: 0;
             padding: 0;
             border: 0;
             appearance: none;
@@ -441,8 +564,8 @@
                 linear-gradient(90deg,
                     var(--orange) 0,
                     var(--cyan) var(--progress),
-                    rgba(231, 240, 240, 0.12) var(--progress),
-                    rgba(231, 240, 240, 0.12) 100%) center / 100% 4px no-repeat;
+                    rgba(231, 240, 240, 0.14) var(--progress),
+                    rgba(231, 240, 240, 0.14) 100%) center / 100% 4px no-repeat;
             cursor: pointer;
         }
 
@@ -508,6 +631,7 @@
             pointer-events: none;
         }
 
+        /* Signup Form */
         .signup-panel {
             grid-area: signup;
             max-width: 520px;
@@ -515,16 +639,10 @@
             pointer-events: auto;
         }
 
-        @media (min-width: 761px) {
-            .content {
-                padding-bottom: max(120px, calc(5svh + 80px), env(safe-area-inset-bottom));
-            }
-        }
-
         .signup-heading {
-            margin: 0 0 16px;
+            margin: 0 0 14px;
             color: var(--ivory);
-            font-size: clamp(1rem, 1.35vw, 1.18rem);
+            font-size: clamp(0.98rem, 1.3vw, 1.15rem);
             font-weight: 400;
         }
 
@@ -556,13 +674,19 @@
             display: block;
             margin-bottom: 8px;
             color: var(--text);
-            font-size: 0.86rem;
+            font-size: 0.84rem;
         }
 
         .signup-fields {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) auto;
+            display: flex;
+            align-items: stretch;
             gap: 10px;
+        }
+
+        .signup-input-wrap {
+            position: relative;
+            flex: 1 1 auto;
+            min-width: 0;
         }
 
         .signup-input,
@@ -629,30 +753,44 @@
             border: 0 !important;
         }
 
-        @media (min-width: 800px) {
+        @media (min-width: 820px) {
             .content {
-                grid-template-areas:
-                    "title title"
-                    "identity player";
-                align-items: start;
+                padding-bottom: max(64px, 6.5svh, env(safe-area-inset-bottom));
             }
 
             .brand-title {
-                grid-area: title;
                 display: flex;
                 gap: 0.35em;
-                font-size: clamp(3.5rem, 7vw, 7.2rem);
+                font-size: clamp(3.5rem, 6.8vw, 7rem);
                 line-height: 1;
             }
 
             .brand-title span:last-child {
                 margin-left: 0;
             }
+        }
 
-            .project-copy {
-                grid-area: identity;
-                margin-top: 0;
-                pointer-events: auto;
+        @media (max-width: 940px) and (min-width: 761px) {
+            .content {
+                column-gap: 32px;
+            }
+
+            .identity-block {
+                grid-template-columns: 128px minmax(0, 1fr);
+                gap: 16px;
+            }
+
+            .artist-portrait {
+                width: 128px;
+            }
+
+            .release-hero {
+                grid-template-columns: 132px minmax(0, 1fr);
+                gap: 16px;
+            }
+
+            .release-cover {
+                width: 132px;
             }
         }
 
@@ -670,7 +808,7 @@
             .content {
                 width: min(calc(100% - 42px), 560px);
                 min-height: 100svh;
-                padding: 240px 0 max(120px, env(safe-area-inset-bottom));
+                padding: 230px 0 max(96px, env(safe-area-inset-bottom));
                 grid-template-columns: 1fr;
                 grid-template-areas:
                     "title"
@@ -678,12 +816,12 @@
                     "identity"
                     "signup";
                 align-content: end;
-                row-gap: 30px;
+                row-gap: 34px;
             }
 
             .brand-title {
                 justify-self: center;
-                font-size: clamp(3.4rem, 17vw, 5.15rem);
+                font-size: clamp(3.3rem, 16.5vw, 5rem);
                 letter-spacing: 0.11em;
             }
 
@@ -695,17 +833,23 @@
                 margin-left: auto;
             }
 
-            .project-copy {
-                grid-area: identity;
-                width: 100%;
-                max-width: none;
-                margin-top: 0;
-                pointer-events: auto;
-                font-size: 1rem;
-            }
-
             .about-panel {
                 display: contents;
+            }
+
+            .identity-block {
+                width: 100%;
+                max-width: none;
+                grid-template-columns: 132px minmax(0, 1fr);
+                gap: 16px;
+            }
+
+            .artist-portrait {
+                width: 132px;
+            }
+
+            .project-copy {
+                font-size: 1rem;
             }
 
             .player-panel {
@@ -713,16 +857,34 @@
                 justify-self: stretch;
             }
 
+            .release-hero {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                gap: 18px;
+            }
+
+            .release-cover {
+                width: min(100%, 248px);
+            }
+
+            .release-info {
+                width: 100%;
+                gap: 14px;
+            }
+
+            .stream-links {
+                gap: 8px;
+            }
+
+            .stream-link {
+                flex: 1 1 auto;
+                min-height: 40px;
+                padding: 9px 12px 7px;
+                font-size: 0.84rem;
+            }
+
             .player-status:empty {
                 display: none;
-            }
-
-            .track {
-                padding: 17px 0 14px;
-            }
-
-            .track-main {
-                grid-template-columns: 46px minmax(0, 1fr) auto;
             }
 
             .track-button {
@@ -730,8 +892,8 @@
                 height: 44px;
             }
 
-            .track-progress {
-                margin-left: 60px;
+            .release-player-row {
+                grid-template-columns: 44px minmax(0, 1fr);
             }
 
             .signup-panel {
@@ -740,13 +902,26 @@
             }
 
             .signup-fields {
-                grid-template-columns: 1fr;
+                flex-direction: column;
             }
 
             .signup-submit {
                 width: 100%;
             }
+        }
 
+        @media (max-width: 519px) {
+            .identity-block {
+                display: flow-root;
+            }
+
+            .artist-portrait {
+                float: left;
+                width: 112px;
+                height: 136px;
+                aspect-ratio: auto;
+                margin: 4px 16px 8px 0;
+            }
         }
 
         @media (max-width: 390px) {
@@ -755,7 +930,7 @@
             }
 
             .brand-title {
-                font-size: clamp(3rem, 16vw, 4rem);
+                font-size: clamp(2.9rem, 15.5vw, 3.9rem);
             }
 
             .track-main {
@@ -854,64 +1029,118 @@
                 <circle cx="350" cy="350" r="57" fill="none" stroke="#1fc4d8" stroke-opacity=".22" />
                 <circle cx="350" cy="350" r="7" fill="#f3d8ad" stroke="#ff7a1a" stroke-width="3" />
             </svg>
-            <button class="record-control" type="button" aria-label="Play One of These Days" aria-pressed="false" disabled>
+            <button class="record-control" type="button" aria-label="Play One of These Days" aria-pressed="false"
+                disabled>
                 <span class="record-control-icon" aria-hidden="true"></span>
             </button>
         </div>
 
         <div class="content">
-                <h1 class="brand-title" id="brand-title" aria-label="Far Out Bound">
-                    <span data-text="FAR OUT" aria-hidden="true">FAR OUT</span>
-                    <span data-text="BOUND" aria-hidden="true">BOUND</span>
-                </h1>
+            <h1 class="brand-title" id="brand-title" aria-label="Far Out Bound">
+                <span data-text="FAR OUT" aria-hidden="true">FAR OUT</span>
+                <span data-text="BOUND" aria-hidden="true">BOUND</span>
+            </h1>
 
             <section class="player-panel" aria-labelledby="listen-heading">
-                <h2 class="player-heading" id="listen-heading">Listen</h2>
-
-                <article class="track" data-track-id="days">
-                    <div class="track-main">
-                        <button class="track-button" type="button" aria-label="Play One of These Days"
-                            aria-pressed="false" disabled>
-                            <span class="track-icon" aria-hidden="true"></span>
-                        </button>
-                        <a class="track-title" href="https://soundcloud.com/far-out-bound/one-of-these-days">One of
-                            These Days</a>
-                        <a class="track-source" href="https://soundcloud.com/far-out-bound/one-of-these-days"
-                            target="_blank" rel="noopener noreferrer"
-                            aria-label="Open One of These Days on SoundCloud in a new tab">
-                            <svg class="soundcloud-icon" viewBox="0 0 24 16" aria-hidden="true">
-                                <path
-                                    d="M1 10h1v4H1zm2-3h1v7H3zm2-2h1v9H5zm2-1h1v10H7zm2 2h1v8H9zm2-1.2A5.3 5.3 0 0 1 21.4 7 3.5 3.5 0 0 1 21 14H11Z" />
-                            </svg>
-                            <span>SoundCloud</span>
-                        </a>
+                <div class="release-header">
+                    <div class="release-eyebrow">
+                        <span class="release-eyebrow-dot" aria-hidden="true"></span>
+                        <span>Debut Single Out Now</span>
                     </div>
-                    <input class="track-progress" type="range" min="0" max="1000" value="0"
-                        aria-label="Seek One of These Days" aria-valuetext="0%" disabled>
-                    <iframe class="soundcloud-widget" id="widget-days" title="SoundCloud player for One of These Days"
+                </div>
+
+                <article class="track track-featured" data-track-id="days">
+                    <div class="release-hero">
+                        <div class="release-cover">
+                            <img src="images/one-of-these-days.jpg" alt="One of These Days single cover art"
+                                width="1000" height="1000">
+                        </div>
+
+                        <div class="release-info">
+                            <h2 class="release-title track-title" id="listen-heading">One of These Days</h2>
+
+                            <div class="release-player-row">
+                                <button class="track-button" type="button" aria-label="Play One of These Days"
+                                    aria-pressed="false" disabled>
+                                    <span class="track-icon" aria-hidden="true"></span>
+                                </button>
+                                <input class="track-progress" type="range" min="0" max="1000" value="0"
+                                    aria-label="Seek One of These Days" aria-valuetext="0%" disabled>
+                            </div>
+
+                            <div class="stream-links" role="group" aria-label="Stream One of These Days">
+                                <a class="stream-link" data-platform="spotify"
+                                    href="https://open.spotify.com/artist/7BdfKFTDWuK8b9mlW06bv3" target="_blank"
+                                    rel="noopener noreferrer" aria-label="Listen to One of These Days on Spotify">
+                                    <svg class="stream-link-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path
+                                            d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.6 14.4a.75.75 0 0 1-1 .25c-2.8-1.7-6.35-2.1-10.5-1.15a.75.75 0 1 1-.33-1.46c4.55-1.04 8.47-.6 11.58 1.3.35.22.46.68.25 1.06Zm1.22-2.73a.94.94 0 0 1-1.29.31c-3.2-1.97-8.08-2.54-11.86-1.39a.94.94 0 0 1-.55-1.8c4.32-1.31 9.7-.68 13.38 1.59.44.27.58.85.32 1.29Zm.11-2.84C14.1 8.55 7.77 8.34 4.1 9.45a1.12 1.12 0 1 1-.65-2.15c4.21-1.28 11.21-1.03 15.63 1.59a1.12 1.12 0 0 1-1.15 1.94Z" />
+                                    </svg>
+                                    <span>Spotify</span>
+                                </a>
+                                <a class="stream-link" data-platform="apple-music"
+                                    href="https://music.apple.com/us/album/one-of-these-days/6843104927?i=6843104928"
+                                    target="_blank" rel="noopener noreferrer"
+                                    aria-label="Listen to One of These Days on Apple Music">
+                                    <svg class="stream-link-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path
+                                            d="M18.6 3.2 9.4 5.1c-.5.1-.9.56-.9 1.08v9.96a3.4 3.4 0 0 0-1.5-.34c-1.88 0-3.4 1.3-3.4 2.9s1.52 2.9 3.4 2.9 3.4-1.3 3.4-2.9V9.65l7.4-1.54v6.03a3.4 3.4 0 0 0-1.5-.34c-1.88 0-3.4 1.3-3.4 2.9s1.52 2.9 3.4 2.9 3.4-1.3 3.4-2.9V4.28c0-.66-.61-1.2-1.3-1.08Z" />
+                                    </svg>
+                                    <span>Apple Music</span>
+                                </a>
+                                <a class="stream-link" data-platform="youtube-music"
+                                    href="https://music.youtube.com/playlist?list=OLAK5uy_nJNlXZNVH_HWdBT1fCx7wVcsvzZSCrZiI&amp;si=FUyDtcEnWQHf454E&amp;drli=1"
+                                    target="_blank" rel="noopener noreferrer"
+                                    aria-label="Listen to One of These Days on YouTube Music">
+                                    <svg class="stream-link-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path
+                                            d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 16.2a6.2 6.2 0 1 1 0-12.4 6.2 6.2 0 0 1 0 12.4ZM10 9v6l5.2-3L10 9Z" />
+                                    </svg>
+                                    <span>YouTube Music</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <iframe class="soundcloud-widget" id="widget-days" title="Audio player for One of These Days"
                         tabindex="-1" aria-hidden="true" allow="autoplay"
                         src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/far-out-bound/one-of-these-days&amp;color=%23ff7a1a&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=false&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"></iframe>
                 </article>
 
-                <article class="track" data-track-id="launch">
-                    <div class="track-main">
-                        <button class="track-button" type="button" aria-label="Play Launch" aria-pressed="false"
-                            disabled>
-                            <span class="track-icon" aria-hidden="true"></span>
-                        </button>
-                        <a class="track-title" href="https://soundcloud.com/far-out-bound/launch">Launch</a>
-                        <a class="track-source" href="https://soundcloud.com/far-out-bound/launch" target="_blank"
-                            rel="noopener noreferrer" aria-label="Open Launch on SoundCloud in a new tab">
-                            <svg class="soundcloud-icon" viewBox="0 0 24 16" aria-hidden="true">
-                                <path
-                                    d="M1 10h1v4H1zm2-3h1v7H3zm2-2h1v9H5zm2-1h1v10H7zm2 2h1v8H9zm2-1.2A5.3 5.3 0 0 1 21.4 7 3.5 3.5 0 0 1 21 14H11Z" />
-                            </svg>
-                            <span>SoundCloud</span>
-                        </a>
+                <article class="track track-secondary" data-track-id="launch">
+                    <div class="release-hero">
+                        <div class="release-cover">
+                            <img src="images/launch.jpg" alt="Launch cover art" width="923" height="922">
+                        </div>
+
+                        <div class="release-info">
+                            <h2 class="release-title track-title">Launch</h2>
+
+                            <div class="release-player-row">
+                                <button class="track-button" type="button" aria-label="Play Launch"
+                                    aria-pressed="false" disabled>
+                                    <span class="track-icon" aria-hidden="true"></span>
+                                </button>
+                                <input class="track-progress" type="range" min="0" max="1000" value="0"
+                                    aria-label="Seek Launch" aria-valuetext="0%" disabled>
+                            </div>
+
+                            <div class="stream-links" role="group" aria-label="Stream Launch">
+                                <a class="stream-link" data-platform="soundcloud"
+                                    href="https://soundcloud.com/far-out-bound/launch" target="_blank"
+                                    rel="noopener noreferrer" aria-label="Listen to Launch on SoundCloud">
+                                    <svg class="stream-link-icon stream-link-icon-wide" viewBox="0 0 24 16"
+                                        aria-hidden="true">
+                                        <path
+                                            d="M1 10h1v4H1zm2-3h1v7H3zm2-2h1v9H5zm2-1h1v10H7zm2 2h1v8H9zm2-1.2A5.3 5.3 0 0 1 21.4 7 3.5 3.5 0 0 1 21 14H11Z" />
+                                    </svg>
+                                    <span>SoundCloud</span>
+                                </a>
+                            </div>
+                        </div>
                     </div>
-                    <input class="track-progress" type="range" min="0" max="1000" value="0" aria-label="Seek Launch"
-                        aria-valuetext="0%" disabled>
-                    <iframe class="soundcloud-widget" id="widget-launch" title="SoundCloud player for Launch"
+
+                    <iframe class="soundcloud-widget" id="widget-launch" title="Audio player for Launch"
                         tabindex="-1" aria-hidden="true" allow="autoplay"
                         src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/far-out-bound/launch&amp;color=%23ff7a1a&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=false&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"></iframe>
                 </article>
@@ -920,11 +1149,16 @@
             </section>
 
             <div class="about-panel">
-                <p class="project-copy">Far Out Bound is a solo synthpop indietronica project from Portland,
-                    Oregon-based artist Farbo. The music is built with warm synths, lively grooves, and stacks of
-                    self-harmonized vocals, while the songs drift between themes of disillusionment, exploration, and
-                    reinvention.
-                </p>
+                <div class="identity-block">
+                    <div class="artist-portrait">
+                        <img src="images/farbo-profile.jpg" alt="Portrait of Farbo" width="675" height="900">
+                    </div>
+                    <p class="project-copy">Solo synthpop indietronica project from Portland, Oregon-based artist Farbo.
+                        Built with warm synths, lively grooves, and stacks of self-harmonized vocals. Drifting between
+                        themes of disillusionment, exploration, and reinvention.
+                    </p>
+                </div>
+
                 <section class="signup-panel" aria-labelledby="signup-heading">
                     <h2 class="signup-heading" id="signup-heading">Sign up for new music updates</h2>
                     <form class="signup-form" action="https://bandtools.app/u/faroutbound/subscribers"
@@ -932,8 +1166,10 @@
                         <input type="hidden" name="source" value="embedded">
                         <label class="signup-label" for="email_address">Email address</label>
                         <div class="signup-fields">
-                            <input class="signup-input" type="email" id="email_address" name="subscriber[email_address]"
-                                autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+                            <div class="signup-input-wrap">
+                                <input class="signup-input" type="email" id="email_address" name="subscriber[email_address]"
+                                    autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+                            </div>
                             <button class="signup-submit" type="submit">Subscribe</button>
                         </div>
                         <div class="form-trap" aria-hidden="true">
@@ -951,7 +1187,6 @@
                     </p>
                 </section>
             </div>
-
         </div>
     </main>
 
@@ -976,6 +1211,10 @@
         const status = document.querySelector('.player-status');
         const recordButton = document.querySelector('.record-control');
 
+        function getTrackTitle(id) {
+            return rows.get(id).querySelector('.track-title').textContent.trim();
+        }
+
         const controller = createPlayerController(trackIds, {
             onReady() {
                 status.textContent = '';
@@ -986,18 +1225,16 @@
                     const isActive = id === activeId;
                     const isPlaying = isActive && playing;
                     const button = row.querySelector('.track-button');
+                    const title = getTrackTitle(id);
                     row.classList.toggle('is-active', isActive);
                     row.classList.toggle('is-playing', isPlaying);
                     button.setAttribute('aria-pressed', String(isPlaying));
-                    button.setAttribute('aria-label', `${isPlaying ? 'Pause' : 'Play'} ${row.querySelector('.track-title').textContent}`);
+                    button.setAttribute('aria-label', `${isPlaying ? 'Pause' : 'Play'} ${title}`);
                 }
                 if (activeId) {
-                    const title = rows.get(activeId).querySelector('.track-title').textContent;
-                    status.textContent = `${playing ? 'Playing' : 'Paused'}: ${title}`;
+                    status.textContent = `${playing ? 'Playing' : 'Paused'}: ${getTrackTitle(activeId)}`;
                 }
-                const recordTitle = activeId
-                    ? rows.get(activeId).querySelector('.track-title').textContent
-                    : 'One of These Days';
+                const recordTitle = activeId ? getTrackTitle(activeId) : 'One of These Days';
                 recordButton.setAttribute('aria-pressed', String(playing));
                 recordButton.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} ${recordTitle}`);
             },
@@ -1009,10 +1246,10 @@
             },
             onError(id) {
                 const row = rows.get(id);
-                const title = row.querySelector('.track-title').textContent;
+                const title = getTrackTitle(id);
                 row.querySelector('.track-button').disabled = true;
                 row.querySelector('.track-progress').disabled = true;
-                status.textContent = `${title} could not load here. Open it on SoundCloud instead.`;
+                status.textContent = `${title} preview could not load here. Try streaming it via the links above.`;
             },
         });
 
@@ -1026,7 +1263,7 @@
 
             if (!window.SC?.Widget) {
                 button.disabled = true;
-                status.textContent = 'Players unavailable. Listen on SoundCloud instead.';
+                status.textContent = 'In-page previews unavailable. Stream via the links above instead.';
                 continue;
             }
 
