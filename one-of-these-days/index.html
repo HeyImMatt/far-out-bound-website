@@ -27,6 +27,23 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Syne:wght@700;800&amp;display=swap"
         rel="stylesheet">
+    <!-- Meta Pixel Code -->
+    <script>
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        window.__fobPageViewId = window.crypto?.randomUUID
+            ? `pv_${window.crypto.randomUUID()}`
+            : `pv_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+        fbq('init', '1699761801588491');
+        fbq('track', 'PageView', {}, { eventID: window.__fobPageViewId });
+    </script>
+    <!-- End Meta Pixel Code -->
     <style>
         :root {
             --plum: #0d0409;
@@ -497,6 +514,8 @@
 </head>
 
 <body>
+    <noscript><img height="1" width="1" style="display:none" alt=""
+        src="https://www.facebook.com/tr?id=1699761801588491&amp;ev=PageView&amp;noscript=1"></noscript>
     <div class="nebula-bg" aria-hidden="true">
         <img src="/images/nebula.jpg" alt="">
     </div>
@@ -622,10 +641,15 @@
     </main>
 
     <script>
-        // Bandtools inline signup confirmation
+        // Bandtools inline signup confirmation + server event tracking
         const signupForm = document.querySelector('.signup-form');
         const signupConfirmation = document.querySelector('.signup-confirmation');
         signupForm.addEventListener('submit', () => {
+            const subEventId = makeEventId('sub');
+            if (typeof window.fbq === 'function') {
+                window.fbq('track', 'Lead', { content_name: TRACKING.trackTitle }, { eventID: subEventId });
+            }
+            sendServerEvent('Lead', subEventId, { platform: 'email-signup' });
             window.setTimeout(() => {
                 signupForm.hidden = true;
                 signupConfirmation.hidden = false;
@@ -633,57 +657,93 @@
             }, 0);
         });
 
-        // Tracking configuration (fill in when ready to enable Meta Pixel + Cloudflare Pages Function CAPI)
+        // Tracking configuration (Cloudflare Worker /api/track logs events immediately & forwards to Meta CAPI once secrets are set)
         const TRACKING = {
             trackSlug: 'one-of-these-days',
             trackTitle: 'One of These Days',
-            capiEndpoint: '', // e.g. '/api/track' once Cloudflare Pages Function is added
+            capiEndpoint: '/api/track',
         };
 
-        function makeEventId(platform) {
-            if (window.crypto?.randomUUID) return `${platform}_${window.crypto.randomUUID()}`;
-            return `${platform}_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+        function readCookie(name) {
+            const match = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`));
+            return match ? decodeURIComponent(match[1]) : undefined;
         }
 
-        function trackStreamClick(platform, destinationUrl) {
-            const eventId = makeEventId(platform);
-            let sent = false;
+        function getMetaIds() {
+            const fbp = readCookie('_fbp');
+            let fbc = readCookie('_fbc');
+            if (!fbc) {
+                const fbclid = new URLSearchParams(window.location.search).get('fbclid');
+                if (fbclid) fbc = `fb.1.${Date.now()}.${fbclid}`;
+            }
+            return { fbp, fbc };
+        }
+
+        function getUtmParams() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                utm_source: params.get('utm_source') || undefined,
+                utm_medium: params.get('utm_medium') || undefined,
+                utm_campaign: params.get('utm_campaign') || undefined,
+            };
+        }
+
+        function makeEventId(prefix) {
+            if (window.crypto?.randomUUID) return `${prefix}_${window.crypto.randomUUID()}`;
+            return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+        }
+
+        function sendServerEvent(eventName, eventId, extra = {}) {
+            if (!TRACKING.capiEndpoint || !navigator.sendBeacon) return;
+            const { fbp, fbc } = getMetaIds();
+            const payload = JSON.stringify({
+                event_name: eventName,
+                event_id: eventId,
+                track: TRACKING.trackSlug,
+                track_title: TRACKING.trackTitle,
+                source_url: window.location.href,
+                page_referrer: document.referrer || undefined,
+                ...getUtmParams(),
+                fbp,
+                fbc,
+                ...extra,
+            });
+            navigator.sendBeacon(TRACKING.capiEndpoint, new Blob([payload], { type: 'application/json' }));
+        }
+
+        // Send deduplicated PageView matching the browser Meta Pixel eventID
+        const pageViewId = window.__fobPageViewId || makeEventId('pv');
+        sendServerEvent('PageView', pageViewId);
+
+        function trackStreamClick(platform) {
+            const viewEventId = makeEventId(`vc_${platform}`);
+            const clickEventId = makeEventId(`sc_${platform}`);
+            let usedBrowserPixel = false;
 
             if (typeof window.fbq === 'function') {
                 window.fbq('track', 'ViewContent', {
                     content_name: TRACKING.trackTitle,
                     content_category: platform,
-                }, { eventID: eventId });
+                }, { eventID: viewEventId });
                 window.fbq('trackCustom', 'StreamClick', {
                     platform,
                     track: TRACKING.trackSlug,
-                }, { eventID: eventId });
-                sent = true;
+                }, { eventID: clickEventId });
+                usedBrowserPixel = true;
             }
 
-            if (TRACKING.capiEndpoint && navigator.sendBeacon) {
-                const payload = JSON.stringify({
-                    event_name: 'StreamClick',
-                    event_id: eventId,
-                    platform,
-                    track: TRACKING.trackSlug,
-                    destination_url: destinationUrl,
-                    source_url: window.location.href,
-                });
-                navigator.sendBeacon(TRACKING.capiEndpoint, new Blob([payload], { type: 'application/json' }));
-                sent = true;
-            }
-
-            return sent;
+            sendServerEvent('ViewContent', viewEventId, { platform });
+            sendServerEvent('StreamClick', clickEventId, { platform });
+            return usedBrowserPixel;
         }
 
         for (const link of document.querySelectorAll('[data-platform]')) {
             link.addEventListener('click', (event) => {
                 const href = link.getAttribute('href');
                 if (!href || href.startsWith('#')) return;
-                const tracked = trackStreamClick(link.dataset.platform, href);
-                if (!tracked) return;
-                // Brief delay lets Pixel/CAPI beacons dispatch before leaving the page (keeps iOS Universal Links working)
+                const waitForPixel = trackStreamClick(link.dataset.platform);
+                if (!waitForPixel) return;
+                // Brief delay lets browser Meta Pixel finish before navigating (preserves iOS Universal Links)
                 event.preventDefault();
                 window.setTimeout(() => {
                     window.location.href = href;

@@ -1,9 +1,15 @@
 {
     "name": "faroutbound",
+    "main": "worker/index.js",
     "compatibility_date": "2026-12-19",
+    "observability": {
+      "enabled": true
+    },
     "assets": {
       "directory": ".",
-      "not_found_handling": "404-page"
+      "binding": "ASSETS",
+      "not_found_handling": "404-page",
+      "run_worker_first": ["/api/*"]
     },
     "routes": [
       { "pattern": "faroutbound.com", "custom_domain": true },

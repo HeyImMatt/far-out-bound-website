@@ -1,0 +1,9 @@
+.git
+.gitattributes
+.claude
+.DS_Store
+.assetsignore
+wrangler.jsonc
+worker
+tests
+CNAME
