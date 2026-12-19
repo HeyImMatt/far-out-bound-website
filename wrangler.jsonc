@@ -4,5 +4,9 @@
     "assets": {
       "directory": ".",
       "not_found_handling": "404-page"
-    }
+    },
+    "routes": [
+      { "pattern": "faroutbound.com", "custom_domain": true },
+      { "pattern": "www.faroutbound.com", "custom_domain": true }
+    ]
   }
