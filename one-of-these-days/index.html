@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d0409">
+    <meta name="description"
+        content="Stream &quot;One of These Days&quot; by Far Out Bound on Spotify, Apple Music, YouTube Music, Amazon Music, and Tidal.">
+    <meta property="og:type" content="music.song">
+    <meta property="og:site_name" content="Far Out Bound">
+    <meta property="og:title" content="One of These Days — Far Out Bound">
+    <meta property="og:description"
+        content="Debut single out now. Listen on Spotify, Apple Music, YouTube Music, Amazon Music, and Tidal.">
+    <meta property="og:url" content="https://faroutbound.com/one-of-these-days/">
+    <meta property="og:image" content="https://faroutbound.com/images/og-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Far Out Bound — One of These Days">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://faroutbound.com/images/og-preview.jpg">
+    <title>One of These Days — Far Out Bound</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Syne:wght@700;800&amp;display=swap"
+        rel="stylesheet">
+    <!-- Meta Pixel Code -->
+    <script>
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        window.__fobPageViewId = window.crypto?.randomUUID
+            ? `pv_${window.crypto.randomUUID()}`
+            : `pv_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+        fbq('init', '1699761801588491');
+        fbq('track', 'PageView', {}, { eventID: window.__fobPageViewId });
+    </script>
+    <!-- End Meta Pixel Code -->
+    <style>
+        :root {
+            --plum: #0d0409;
+            --peach: #ffe8cf;
+            --text: rgba(255, 240, 226, 0.88);
+            --muted: rgba(255, 224, 200, 0.64);
+            --pink: #ff5b84;
+            --gold: #f6b25e;
+            --cobalt: #6ea8ff;
+            --cobalt-bright: #90c0ff;
+            --rule: rgba(255, 232, 207, 0.16);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            min-width: 320px;
+            min-height: 100%;
+            background: var(--plum);
+            color-scheme: dark;
+        }
+
+        body {
+            min-width: 320px;
+            min-height: 100%;
+            margin: 0;
+            overflow-x: hidden;
+            background: var(--plum);
+            color: var(--text);
+            font-family: 'Space Grotesk', -apple-system, sans-serif;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        button,
+        a {
+            font: inherit;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 2px solid var(--cobalt);
+            outline-offset: 3px;
+        }
+
+        /* Nebula Backdrop */
+        .nebula-bg {
+            position: fixed;
+            inset: -4%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .nebula-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 45%;
+            filter: saturate(1.22) contrast(1.06) brightness(0.60);
+        }
+
+        .nebula-scrim {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse 75% 60% at 50% 18%, rgba(168, 24, 52, 0.12) 0%, rgba(13, 4, 9, 0.78) 78%),
+                linear-gradient(180deg, rgba(13, 4, 9, 0.42) 0%, rgba(13, 4, 9, 0.72) 55%, rgba(13, 4, 9, 0.94) 100%);
+        }
+
+        .grain {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0.038;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* Centered Link Column */
+        .link-shell {
+            position: relative;
+            z-index: 3;
+            min-height: 100vh;
+            min-height: 100svh;
+            max-width: 460px;
+            margin: 0 auto;
+            padding: clamp(28px, 6vh, 52px) 20px max(36px, env(safe-area-inset-bottom));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Vinyl Peek Header */
+        .release-header {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .sleeve-box {
+            position: relative;
+            width: 152px;
+            height: 120px;
+            flex-shrink: 0;
+        }
+
+        @keyframes vinyl-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .vinyl-peek {
+            position: absolute;
+            top: 4px;
+            right: 0;
+            width: 112px;
+            height: 112px;
+            animation: vinyl-spin 24s linear infinite;
+            filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.72));
+            pointer-events: none;
+        }
+
+        .cover-art {
+            position: relative;
+            z-index: 2;
+            display: block;
+            width: 120px;
+            height: 120px;
+            border-radius: 6px;
+            object-fit: cover;
+            border: 1px solid rgba(255, 232, 207, 0.28);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.72);
+        }
+
+        .release-meta {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .artist-name {
+            margin: 0;
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 0.84rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--peach);
+        }
+
+        .track-title {
+            margin: 5px 0 6px;
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: clamp(1.42rem, 5.5vw, 1.72rem);
+            line-height: 1.04;
+            letter-spacing: -0.02em;
+            color: var(--gold);
+        }
+
+        .release-sub {
+            margin: 0;
+            font-size: 0.84rem;
+            color: var(--muted);
+        }
+
+        /* Primary Streaming Rows (Spotify & Apple Music) */
+        .primary-links {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .dsp-row {
+            width: 100%;
+            min-height: 54px;
+            padding: 10px 14px 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            border-radius: 14px;
+            border: 1px solid rgba(114, 168, 255, 0.44);
+            background: rgba(20, 14, 34, 0.64);
+            color: #f6f2ff;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 6px 20px rgba(8, 2, 10, 0.42), inset 0 1px 0 rgba(164, 206, 255, 0.14);
+            transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+        }
+
+        .dsp-row:hover {
+            transform: translateY(-1px);
+            border-color: var(--cobalt-bright);
+            background: rgba(68, 124, 255, 0.26);
+            box-shadow: 0 10px 26px rgba(110, 168, 255, 0.25);
+        }
+
+        .dsp-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            font-size: 0.96rem;
+        }
+
+        .dsp-icon {
+            width: 20px;
+            height: 20px;
+            color: var(--cobalt-bright);
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        .dsp-cta {
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--pink);
+            border: 1px solid var(--pink);
+            color: #13040a;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            box-shadow: 0 0 16px rgba(255, 91, 132, 0.26);
+            transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+        }
+
+        .dsp-row:hover .dsp-cta {
+            background: var(--peach);
+            border-color: var(--peach);
+            box-shadow: 0 0 20px rgba(255, 91, 132, 0.36);
+        }
+
+        /* Secondary 3-Up Grid (YouTube, Amazon, Tidal) */
+        .secondary-links {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 9px;
+        }
+
+        .dsp-tile {
+            min-height: 70px;
+            padding: 12px 8px;
+            border-radius: 12px;
+            border: 1px solid rgba(114, 168, 255, 0.42);
+            background: rgba(20, 14, 34, 0.62);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 6px 18px rgba(8, 2, 10, 0.36), inset 0 1px 0 rgba(164, 206, 255, 0.12);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            color: #f3f0ff;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-align: center;
+            transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+        }
+
+        .dsp-tile:hover {
+            border-color: var(--cobalt-bright);
+            background: rgba(68, 124, 255, 0.28);
+            box-shadow: 0 10px 24px rgba(110, 168, 255, 0.24);
+            transform: translateY(-1px);
+        }
+
+        .dsp-tile .dsp-icon {
+            width: 21px;
+            height: 21px;
+        }
+
+        /* Compact Email Signup */
+        .signup-panel {
+            width: 100%;
+            padding-top: 18px;
+            border-top: 1px solid var(--rule);
+        }
+
+        .signup-heading {
+            margin: 0 0 10px;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: var(--peach);
+            text-align: center;
+        }
+
+        .signup-form {
+            margin: 0;
+        }
+
+        .signup-label {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .signup-fields {
+            display: flex;
+            align-items: stretch;
+            gap: 8px;
+        }
+
+        .signup-input-wrap {
+            position: relative;
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .signup-input {
+            width: 100%;
+            min-width: 0;
+            min-height: 42px;
+            padding: 9px 14px;
+            border: 1px solid rgba(255, 232, 207, 0.28);
+            border-radius: 999px;
+            background: rgba(13, 4, 9, 0.68);
+            color: #fff;
+            font: inherit;
+            font-size: 0.86rem;
+            outline: none;
+            transition: border-color 180ms ease, box-shadow 180ms ease;
+        }
+
+        .signup-input::placeholder {
+            color: var(--muted);
+        }
+
+        .signup-input:focus {
+            border-color: var(--pink);
+            box-shadow: 0 0 0 3px rgba(255, 91, 132, 0.18);
+        }
+
+        .signup-submit {
+            min-height: 42px;
+            padding: 9px 18px;
+            border: 0;
+            border-radius: 999px;
+            background: var(--pink);
+            color: #13040a;
+            font-weight: 700;
+            font-size: 0.84rem;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: 0 0 20px rgba(255, 91, 132, 0.26);
+            transition: background-color 160ms ease, transform 160ms ease;
+        }
+
+        .signup-submit:hover,
+        .signup-submit:focus-visible {
+            background: var(--peach);
+            transform: translateY(-1px);
+        }
+
+        .signup-confirmation {
+            margin: 0;
+            color: var(--text);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .signup-success-icon {
+            width: 16px;
+            height: 16px;
+            margin-left: 5px;
+            vertical-align: -3px;
+            color: var(--pink);
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .form-trap {
+            position: absolute !important;
+            width: 1px !important;
+            height: 1px !important;
+            padding: 0 !important;
+            margin: -1px !important;
+            overflow: hidden !important;
+            clip: rect(0, 0, 0, 0) !important;
+            white-space: nowrap !important;
+            border: 0 !important;
+        }
+
+        .site-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--muted);
+            font-size: 0.84rem;
+            letter-spacing: 0.03em;
+            transition: color 160ms ease;
+        }
+
+        .site-back:hover {
+            color: var(--peach);
+        }
+
+        @media (max-width: 380px) {
+            .release-header {
+                gap: 14px;
+            }
+
+            .sleeve-box {
+                width: 132px;
+                height: 104px;
+            }
+
+            .cover-art {
+                width: 104px;
+                height: 104px;
+            }
+
+            .vinyl-peek {
+                width: 96px;
+                height: 96px;
+            }
+
+            .signup-fields {
+                flex-direction: column;
+            }
+
+            .signup-submit {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <noscript><img height="1" width="1" style="display:none" alt=""
+        src="https://www.facebook.com/tr?id=1699761801588491&amp;ev=PageView&amp;noscript=1"></noscript>
+    <div class="nebula-bg" aria-hidden="true">
+        <img src="/images/nebula.jpg" alt="">
+    </div>
+    <div class="nebula-scrim" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <main class="link-shell">
+        <header class="release-header">
+            <div class="sleeve-box">
+                <svg class="vinyl-peek" viewBox="0 0 200 200" aria-hidden="true">
+                    <circle cx="100" cy="100" r="96" fill="#14050c" stroke="#ff5b84" stroke-opacity="0.55"
+                        stroke-width="1.5" />
+                    <g fill="none" stroke-linecap="round">
+                        <circle cx="100" cy="100" r="84" stroke="#ff6b98" stroke-opacity="0.35" stroke-width="1.1"
+                            stroke-dasharray="120 45 70 60" />
+                        <circle cx="100" cy="100" r="70" stroke="#6ea8ff" stroke-opacity="0.40" stroke-width="1.1"
+                            stroke-dasharray="90 35 100 50" />
+                        <circle cx="100" cy="100" r="56" stroke="#f6b25e" stroke-opacity="0.32" stroke-width="1"
+                            stroke-dasharray="60 30 90 40" />
+                    </g>
+                    <circle cx="100" cy="100" r="32" fill="#2a0c1c" stroke="#ffe8cf" stroke-opacity="0.4" />
+                    <circle cx="100" cy="100" r="8" fill="#ff5b84" />
+                </svg>
+                <img class="cover-art" src="/images/one-of-these-days.jpg" alt="One of These Days cover art"
+                    width="1000" height="1000">
+            </div>
+
+            <div class="release-meta">
+                <p class="artist-name">Far Out Bound</p>
+                <h1 class="track-title">One of These Days</h1>
+                <p class="release-sub">Available for streaming&nbsp;now</p>
+            </div>
+        </header>
+
+        <section class="primary-links" aria-label="Primary streaming services">
+            <a class="dsp-row" data-platform="spotify"
+                href="https://open.spotify.com/track/2NNrtMQPJnolUkjlVWKv55?si=147cfe855a764910"
+                aria-label="Listen to One of These Days on Spotify">
+                <span class="dsp-left">
+                    <svg class="dsp-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" />
+                    </svg>
+                    <span>Spotify</span>
+                </span>
+                <span class="dsp-cta">Listen</span>
+            </a>
+
+            <a class="dsp-row" data-platform="apple-music"
+                href="https://music.apple.com/us/album/one-of-these-days/6843104927?i=6843104928"
+                aria-label="Listen to One of These Days on Apple Music">
+                <span class="dsp-left">
+                    <svg class="dsp-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M23.997 6.124c0-.738-.065-1.47-.24-2.19-.317-1.31-1.062-2.31-2.18-3.043C21.003.517 20.373.285 19.7.164c-.517-.093-1.038-.135-1.564-.15-.04-.003-.083-.01-.124-.013H5.988c-.152.01-.303.017-.455.026C4.786.07 4.043.15 3.34.428 2.004.958 1.04 1.88.475 3.208c-.192.448-.292.925-.363 1.408-.056.392-.088.785-.1 1.18 0 .032-.007.062-.01.093v12.223c.01.14.017.283.027.424.05.815.154 1.624.497 2.373.65 1.42 1.738 2.353 3.234 2.802.42.127.856.187 1.293.228.555.053 1.11.06 1.667.06h11.03c.525 0 1.048-.034 1.57-.1.823-.106 1.597-.35 2.296-.81.84-.553 1.472-1.287 1.88-2.208.186-.42.293-.87.37-1.324.113-.675.138-1.358.137-2.04-.002-3.8 0-7.595-.003-11.393zm-6.423 3.99v5.712c0 .417-.058.827-.244 1.206-.29.59-.76.962-1.388 1.14-.35.1-.706.157-1.07.173-.95.045-1.773-.6-1.943-1.536-.142-.773.227-1.624 1.038-2.022.323-.16.67-.25 1.018-.324.378-.082.758-.153 1.134-.24.274-.063.457-.23.51-.516.014-.063.02-.13.02-.193 0-1.815 0-3.63-.002-5.443 0-.062-.01-.125-.026-.185-.04-.15-.15-.243-.304-.234-.16.01-.318.035-.475.066-.76.15-1.52.303-2.28.456l-2.326.47-1.374.278c-.016.003-.032.01-.048.013-.277.077-.377.203-.39.49-.002.042 0 .086 0 .13-.002 2.602 0 5.204-.003 7.805 0 .42-.047.836-.215 1.227-.278.64-.77 1.04-1.434 1.233-.35.1-.71.16-1.075.172-.96.036-1.755-.6-1.92-1.544-.14-.812.23-1.685 1.154-2.075.357-.15.73-.232 1.108-.31.287-.06.575-.116.86-.177.383-.083.583-.323.6-.714v-.15c0-2.96 0-5.922.002-8.882 0-.123.013-.25.042-.37.07-.285.273-.448.546-.518.255-.066.515-.112.774-.165.733-.15 1.466-.296 2.2-.444l2.27-.46c.67-.134 1.34-.27 2.01-.403.22-.043.443-.088.664-.106.31-.025.523.17.554.482.008.073.012.148.012.223.002 1.91.002 3.822 0 5.732z" />
+                    </svg>
+                    <span>Apple</span>
+                </span>
+                <span class="dsp-cta">Listen</span>
+            </a>
+        </section>
+
+        <section class="secondary-links" aria-label="More streaming services">
+            <a class="dsp-tile" data-platform="youtube-music"
+                href="https://music.youtube.com/playlist?list=OLAK5uy_nJNlXZNVH_HWdBT1fCx7wVcsvzZSCrZiI&amp;si=FUyDtcEnWQHf454E&amp;drli=1"
+                aria-label="Listen to One of These Days on YouTube Music">
+                <svg class="dsp-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                        d="M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm0 19.104c-3.924 0-7.104-3.18-7.104-7.104S8.076 4.896 12 4.896s7.104 3.18 7.104 7.104-3.18 7.104-7.104 7.104zm0-13.332c-3.432 0-6.228 2.796-6.228 6.228S8.568 18.228 12 18.228s6.228-2.796 6.228-6.228S15.432 5.772 12 5.772zM9.684 15.54V8.46L15.816 12l-6.132 3.54z" />
+                </svg>
+                <span>YouTube</span>
+            </a>
+
+            <a class="dsp-tile" data-platform="amazon-music"
+                href="https://music.amazon.com/tracks/B0HTW91C3W/?ref=dm_sh_Xu0EKPT8f2CCVgL0b7TPlSP3q"
+                aria-label="Listen to One of These Days on Amazon Music">
+                <svg class="dsp-icon" style="width: 28px; height: 21px;" viewBox="1.5 14.5 21 9.5" aria-hidden="true">
+                    <path
+                        d="M2.363 17.109c3.279 1.997 8.402 5.283 16.657 1.355.349-.146.594.098.248.539-.348.445-3.13 2.997-7.807 2.997-4.674 0-8.254-3.193-9.347-4.518-.299-.344.046-.499.249-.373zm18.975.075c-.221-.289-1.347-.343-2.056-.256-.71.085-1.776.519-1.683.779.047.098.144.054.632.01.489-.049 1.859-.222 2.145.151.286.376-.438 2.166-.57 2.455-.128.288.049.362.289.17.236-.192.665-.69.952-1.394.286-.708.46-1.696.291-1.915z" />
+                </svg>
+                <span>Amazon</span>
+            </a>
+
+            <a class="dsp-tile" data-platform="tidal" href="https://tidal.com/album/585167609/track/585167610"
+                aria-label="Listen to One of These Days on Tidal">
+                <svg class="dsp-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                        d="M4 4l4 4-4 4-4-4zm8 0l4 4-4 4-4-4zm8 0l4 4-4 4-4-4zM12 12l4 4-4 4-4-4z" />
+                </svg>
+                <span>Tidal</span>
+            </a>
+        </section>
+
+        <section class="signup-panel" aria-labelledby="signup-heading">
+            <h2 class="signup-heading" id="signup-heading">Get new music updates</h2>
+            <form class="signup-form" action="https://bandtools.app/u/faroutbound/subscribers" accept-charset="UTF-8"
+                method="post" target="signup-response">
+                <input type="hidden" name="source" value="embedded">
+                <label class="signup-label" for="email_address">Email address</label>
+                <div class="signup-fields">
+                    <div class="signup-input-wrap">
+                        <input class="signup-input" type="email" id="email_address" name="subscriber[email_address]"
+                            autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+                    </div>
+                    <button class="signup-submit" type="submit">Subscribe</button>
+                </div>
+                <div class="form-trap" aria-hidden="true">
+                    <label for="website">Website</label>
+                    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                </div>
+            </form>
+            <iframe name="signup-response" title="Signup submission response" hidden aria-hidden="true"
+                tabindex="-1"></iframe>
+            <p class="signup-confirmation" role="status" tabindex="-1" hidden>
+                Thanks! Please check your email to confirm.
+                <svg class="signup-success-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m5 12 4 4L19 6" />
+                </svg>
+            </p>
+        </section>
+
+        <a class="site-back" href="/">More at faroutbound.com &rarr;</a>
+    </main>
+
+    <script>
+        // Bandtools inline signup confirmation + server event tracking
+        const signupForm = document.querySelector('.signup-form');
+        const signupConfirmation = document.querySelector('.signup-confirmation');
+        signupForm.addEventListener('submit', () => {
+            const subEventId = makeEventId('sub');
+            if (typeof window.fbq === 'function') {
+                window.fbq('track', 'Lead', { content_name: TRACKING.trackTitle }, { eventID: subEventId });
+            }
+            sendServerEvent('Lead', subEventId, { platform: 'email-signup' });
+            window.setTimeout(() => {
+                signupForm.hidden = true;
+                signupConfirmation.hidden = false;
+                signupConfirmation.focus();
+            }, 0);
+        });
+
+        // Tracking configuration (Cloudflare Worker /api/track logs events immediately & forwards to Meta CAPI once secrets are set)
+        const TRACKING = {
+            trackSlug: 'one-of-these-days',
+            trackTitle: 'One of These Days',
+            capiEndpoint: '/api/track',
+        };
+
+        function readCookie(name) {
+            const match = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`));
+            return match ? decodeURIComponent(match[1]) : undefined;
+        }
+
+        function getMetaIds() {
+            const fbp = readCookie('_fbp');
+            let fbc = readCookie('_fbc');
+            if (!fbc) {
+                const fbclid = new URLSearchParams(window.location.search).get('fbclid');
+                if (fbclid) fbc = `fb.1.${Date.now()}.${fbclid}`;
+            }
+            return { fbp, fbc };
+        }
+
+        function getUtmParams() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                utm_source: params.get('utm_source') || undefined,
+                utm_medium: params.get('utm_medium') || undefined,
+                utm_campaign: params.get('utm_campaign') || undefined,
+            };
+        }
+
+        function makeEventId(prefix) {
+            if (window.crypto?.randomUUID) return `${prefix}_${window.crypto.randomUUID()}`;
+            return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+        }
+
+        function sendServerEvent(eventName, eventId, extra = {}) {
+            if (!TRACKING.capiEndpoint || !navigator.sendBeacon) return;
+            const { fbp, fbc } = getMetaIds();
+            const payload = JSON.stringify({
+                event_name: eventName,
+                event_id: eventId,
+                track: TRACKING.trackSlug,
+                track_title: TRACKING.trackTitle,
+                source_url: window.location.href,
+                page_referrer: document.referrer || undefined,
+                ...getUtmParams(),
+                fbp,
+                fbc,
+                ...extra,
+            });
+            navigator.sendBeacon(TRACKING.capiEndpoint, new Blob([payload], { type: 'application/json' }));
+        }
+
+        // Send deduplicated PageView matching the browser Meta Pixel eventID
+        const pageViewId = window.__fobPageViewId || makeEventId('pv');
+        sendServerEvent('PageView', pageViewId);
+
+        function trackStreamClick(platform) {
+            const viewEventId = makeEventId(`vc_${platform}`);
+            const clickEventId = makeEventId(`sc_${platform}`);
+            let usedBrowserPixel = false;
+
+            if (typeof window.fbq === 'function') {
+                window.fbq('track', 'ViewContent', {
+                    content_name: TRACKING.trackTitle,
+                    content_category: platform,
+                }, { eventID: viewEventId });
+                window.fbq('trackCustom', 'StreamClick', {
+                    platform,
+                    track: TRACKING.trackSlug,
+                }, { eventID: clickEventId });
+                usedBrowserPixel = true;
+            }
+
+            sendServerEvent('ViewContent', viewEventId, { platform });
+            sendServerEvent('StreamClick', clickEventId, { platform });
+            return usedBrowserPixel;
+        }
+
+        for (const link of document.querySelectorAll('[data-platform]')) {
+            link.addEventListener('click', (event) => {
+                const href = link.getAttribute('href');
+                if (!href || href.startsWith('#')) return;
+                const waitForPixel = trackStreamClick(link.dataset.platform);
+                if (!waitForPixel) return;
+                // Brief delay lets browser Meta Pixel finish before navigating (preserves iOS Universal Links)
+                event.preventDefault();
+                window.setTimeout(() => {
+                    window.location.href = href;
+                }, 140);
+            });
+        }
+    </script>
+</body>
+
+</html>
