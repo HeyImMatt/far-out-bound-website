@@ -1,5 +1,37 @@
 const META_GRAPH_VERSION = 'v22.0';
-const ALLOWED_EVENTS = new Set(['PageView', 'ViewContent', 'StreamClick', 'Lead', 'Subscribe']);
+const ALLOWED_EVENTS = new Set([
+    'PageView',
+    'ViewContent',
+    'StreamClick',
+    'Lead',
+    'Subscribe',
+    'TrackPlay',
+    'TrackComplete',
+    'SocialClick',
+    'PageExit',
+]);
+const CAPI_EVENTS = new Set(['PageView', 'ViewContent', 'StreamClick', 'Lead', 'Subscribe']);
+
+function sanitizeBoundedInt(value, min, max) {
+    if (typeof value !== 'number' || !Number.isFinite(value)) return null;
+    const rounded = Math.round(value);
+    if (rounded < min || rounded > max) return Math.min(max, Math.max(min, rounded));
+    return rounded;
+}
+
+function normalizePagePath(bodyPage, sourceUrl) {
+    if (typeof bodyPage === 'string' && bodyPage.trim()) {
+        return bodyPage.trim().slice(0, 128);
+    }
+    if (typeof sourceUrl === 'string') {
+        try {
+            return new URL(sourceUrl).pathname.slice(0, 128);
+        } catch {
+            return null;
+        }
+    }
+    return null;
+}
 
 async function sendToMetaCapi(env, eventPayload) {
     const endpoint = `https://graph.facebook.com/${META_GRAPH_VERSION}/${env.META_PIXEL_ID}/events?access_token=${encodeURIComponent(env.META_CAPI_ACCESS_TOKEN)}`;
@@ -51,23 +83,32 @@ async function handleTrack(request, env, ctx) {
     const utmCampaign = typeof body?.utm_campaign === 'string' && body.utm_campaign ? body.utm_campaign.slice(0, 128) : null;
     const fbp = typeof body?.fbp === 'string' ? body.fbp.slice(0, 128) : undefined;
     const fbc = typeof body?.fbc === 'string' ? body.fbc.slice(0, 256) : undefined;
+    const page = normalizePagePath(body?.page, sourceUrl);
+    const dwellSeconds = sanitizeBoundedInt(body?.dwell_seconds, 0, 7200);
+    const playSeconds = sanitizeBoundedInt(body?.play_seconds, 0, 7200);
+    const maxProgressPct = sanitizeBoundedInt(body?.max_progress_pct, 0, 100);
 
-    // Structured log for Cloudflare Workers Observability (gives immediate per-platform & referrer breakdowns)
-    console.log(JSON.stringify({
+    // Structured log for Cloudflare Workers Observability (gives immediate per-page, per-platform & engagement breakdowns)
+    const logEntry = {
         type: 'smart_link_event',
+        page,
         event_name: eventName,
-        track,
+        track: track || null,
         platform: platform || null,
         country: request.cf?.country || null,
         page_referrer: pageReferrer,
         utm_source: utmSource,
         utm_medium: utmMedium,
         utm_campaign: utmCampaign,
-        capi_enabled: Boolean(env.META_PIXEL_ID && env.META_CAPI_ACCESS_TOKEN),
-    }));
+        capi_enabled: Boolean(CAPI_EVENTS.has(eventName) && env.META_PIXEL_ID && env.META_CAPI_ACCESS_TOKEN),
+    };
+    if (dwellSeconds !== null) logEntry.dwell_seconds = dwellSeconds;
+    if (playSeconds !== null) logEntry.play_seconds = playSeconds;
+    if (maxProgressPct !== null) logEntry.max_progress_pct = maxProgressPct;
+    console.log(JSON.stringify(logEntry));
 
-    // Forward to Meta Conversions API once META_PIXEL_ID & META_CAPI_ACCESS_TOKEN secrets are configured
-    if (env.META_PIXEL_ID && env.META_CAPI_ACCESS_TOKEN) {
+    // Forward conversion events to Meta Conversions API once META_PIXEL_ID & META_CAPI_ACCESS_TOKEN secrets are configured
+    if (CAPI_EVENTS.has(eventName) && env.META_PIXEL_ID && env.META_CAPI_ACCESS_TOKEN) {
         const clientIp = request.headers.get('cf-connecting-ip') || undefined;
         const clientUa = request.headers.get('user-agent') || undefined;
 
