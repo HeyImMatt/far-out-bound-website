@@ -697,6 +697,7 @@
             if (!TRACKING.capiEndpoint || !navigator.sendBeacon) return;
             const { fbp, fbc } = getMetaIds();
             const payload = JSON.stringify({
+                page: '/one-of-these-days/',
                 event_name: eventName,
                 event_id: eventId,
                 track: TRACKING.trackSlug,
@@ -750,6 +751,27 @@
                 }, 140);
             });
         }
+        // Track visible dwell time on the smart-link page (helpful for seeing how long non-clickers stay)
+        const smartLinkEngagement = {
+            visibleStartedAt: document.visibilityState === 'visible' ? Date.now() : null,
+            visibleMs: 0,
+            exitSent: false,
+        };
+        function sendSmartLinkExit() {
+            if (smartLinkEngagement.exitSent) return;
+            smartLinkEngagement.exitSent = true;
+            if (smartLinkEngagement.visibleStartedAt !== null) {
+                smartLinkEngagement.visibleMs += Math.max(0, Date.now() - smartLinkEngagement.visibleStartedAt);
+                smartLinkEngagement.visibleStartedAt = null;
+            }
+            sendServerEvent('PageExit', makeEventId('exit'), {
+                dwell_seconds: Math.round(smartLinkEngagement.visibleMs / 1000),
+            });
+        }
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden') sendSmartLinkExit();
+        });
+        window.addEventListener('pagehide', sendSmartLinkExit);
     </script>
 </body>
 
